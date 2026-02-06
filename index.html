@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<metà charset="UTF-8">
+<metà name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fini Viaggi - Guida Utente Completa</title>
+<style>
+ :root {
+  --primary: #1e293b;
+  --primary-light: #334155;
+  --accent: #2563eb;
+  --accent-light: #3b82f6;
+  --accent-bg: #eff6ff;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+ }
+
+ /* SIDEBAR */
+ .sidebar {
+  position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+  background: var(--primary); color: white; overflow-y: auto; z-index: 100; padding: 24px 0;
+  scrollbar-width: thin; scrollbar-color: var(--primary-light) var(--primary);
+ }
+ .sidebar-logo { padding: 0 24px 24px; border-bottom: 1px solid var(--primary-light); margin-bottom: 16px; }
+ .sidebar-logo h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+ .sidebar-logo p { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+ .sidebar nav { padding: 0 12px; }
+ .sidebar .nav-section { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); padding: 16px 12px 6px; }
+ .sidebar a { display: block; padding: 8px 12px; color: #cbd5e1; text-decoration: none; font-size: 14px; border-radius: 8px; transition: all 0.15s; }
+ .sidebar a:hover { background: var(--primary-light); color: white; }
+ .sidebar a.active { background: var(--accent); color: white; }
+
+ /* MAIN */
+ .main { margin-left: 280px; min-height: 100vh; }
+ .page-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white; padding: 60px 48px 48px;
+ }
+ .page-header h1 { font-size: 36px; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
+ .page-header p { font-size: 16px; color: #cbd5e1; max-width: 700px; }
+ .content { max-width: 960px; margin: 0 auto; padding: 48px; }
+
+ /* SECTIONS */
+ .section { margin-bottom: 64px; scroll-margin-top: 32px; }
+ .section-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: var(--primary); margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid var(--accent); display: inline-block; }
+ .section-subtitle { font-size: 20px; font-weight: 700; color: var(--primary); margin: 32px 0 12px; }
+ .section-desc { color: var(--text-muted); margin-bottom: 24px; font-size: 15px; }
+ h4 { font-size: 16px; font-weight: 700; margin: 24px 0 8px; color: var(--primary-light); }
+ p { margin-bottom: 12px; }
+ ul, ol { margin-bottom: 12px; padding-left: 24px; }
+ li { margin-bottom: 6px; }
+
+ /* SCREENSHOT */
+ .screenshot-wrap { margin: 24px 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--border); position: relative; }
+ .screenshot-wrap img { width: 100%; display: block; }
+ .screenshot-caption { background: var(--bg-alt); padding: 12px 16px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+ .screenshot-caption .cap-icon { width: 20px; height: 20px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+
+ /* PHONE MOCKUP */
+ .phone-mockup { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 24px 0; }
+ .phone-frame { width: 280px; border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-lg); border: 8px solid #1e293b; background: #1e293b; }
+ .phone-frame img { width: 100%; display: block; border-radius: 2px; }
+ .phone-label { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+
+ /* CALLOUTS */
+ .callout-container { position: relative; }
+ .callout { position: absolute; width: 28px; height: 28px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; box-shadow: 0 2px 8px rgba(37,99,235,0.4); border: 2px solid white; z-index: 10; }
+ .callout-list { margin: 16px 0; padding: 0; list-style: none; }
+ .callout-list li { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; }
+ .callout-list .num { width: 24px; height: 24px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 2px; }
+
+ /* INFO BOXES */
+ .info-box { padding: 16px 20px; border-radius: var(--radius); margin: 16px 0; font-size: 14px; }
+ .info-box.tip { background: #f0fdf4; border-left: 4px solid var(--success); color: #166534; }
+ .info-box.warning { background: #fffbeb; border-left: 4px solid var(--warning); color: #92400e; }
+ .info-box.note { background: var(--accent-bg); border-left: 4px solid var(--accent); color: #1e40af; }
+ .info-box strong { display: block; margin-bottom: 4px; }
+
+ /* TABLES */
+ table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+ th { background: var(--bg-alt); font-weight: 700; text-align: left; padding: 10px 14px; border-bottom: 2px solid var(--border); color: var(--primary); font-size: 13px; }
+ td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+ tr:hover td { background: var(--bg-alt); }
+
+ /* WORKFLOW */
+ .workflow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+ .workflow-step { padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+ .workflow-step.draft { background: #f1f5f9; color: var(--text-muted); }
+ .workflow-step.sent { background: #dbeafe; color: #1d4ed8; }
+ .workflow-step.accepted { background: #dcfce7; color: #166534; }
+ .workflow-step.rejected { background: #fef2f2; color: #991b1b; }
+ .workflow-step.expired { background: #fefce8; color: #854d0e; }
+ .workflow-step.paid { background: #dcfce7; color: #166534; }
+ .workflow-step.progress { background: #fef3c7; color: #92400e; }
+ .workflow-step.completed { background: #dcfce7; color: #166534; }
+ .workflow-step.cancelled { background: #fef2f2; color: #991b1b; }
+ .workflow-arrow { color: var(--text-light); font-size: 18px; }
+
+ /* BADGES */
+ .role-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+ .role-badge.admin { background: #fef2f2; color: #991b1b; }
+ .role-badge.operator { background: #dbeafe; color: #1d4ed8; }
+ .role-badge.driver { background: #dcfce7; color: #166534; }
+ .role-badge.mechanic { background: #fef3c7; color: #92400e; }
+
+ /* STEPS */
+ .steps { counter-reset: step; list-style: none; padding: 0; margin: 16px 0; }
+ .steps li { counter-increment: step; display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+ .steps li::before { content: counter(step); width: 32px; height: 32px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+ .steps li:last-child { border-bottom: none; }
+
+ .footer { text-align: center; padding: 32px; color: var(--text-light); font-size: 13px; border-top: 1px solid var(--border); margin-top: 64px; }
+
+ @media (max-width: 1024px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .content { padding: 24px; }
+  .page-header { padding: 40px 24px 32px; }
+  .page-header h1 { font-size: 28px; }
+  .phone-mockup { flex-direction: column; align-items: center; }
+ }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+ <div class="sidebar-logo">
+  <h1>Fini Viaggi</h1>
+  <p>Guida Utente Completa v3.1</p>
+ </div>
+ <nav>
+  <div class="nav-section">Introduzione</div>
+  <a href="#accesso">Accesso al Sistema</a>
+  <a href="#ruoli">Ruoli e Permessi</a>
+  <div class="nav-section">Pannello Web</div>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#analytics">Analytics e KPI</a>
+  <a href="#calendario">Calendario Viaggi</a>
+  <a href="#notifiche">Notifiche e Alert</a>
+  <a href="#clienti">Clienti</a>
+  <a href="#veicoli">Veicoli e Documenti</a>
+  <a href="#servizi">Catalogo Servizi</a>
+  <a href="#preventivi">Preventivi</a>
+  <a href="#fatture">Fatture</a>
+  <a href="#viaggi">Viaggi</a>
+  <a href="#officina">Officina</a>
+  <a href="#manutenzione">Manutenzione Programmata</a>
+  <div class="nav-section">Gestione Personale</div>
+  <a href="#staff">Lista Personale</a>
+  <a href="#staff-profilo">Profilo Dipendente</a>
+  <a href="#staff-presenze">Presenze (Ore)</a>
+  <a href="#staff-spese">Spese e Rimborsi</a>
+  <a href="#staff-viaggi">Viaggi Assegnati</a>
+  <a href="#staff-turni">Turni Settimanali</a>
+  <a href="#staff-acconti">Acconti Stipendio</a>
+  <a href="#staff-bancaore">Banca Ore</a>
+  <a href="#staff-prospetto">Prospetto Busta Paga</a>
+  <div class="nav-section">App Autisti (PWA)</div>
+  <a href="#pwa">Cos'è la PWA</a>
+  <a href="#pwa-home">Home</a>
+  <a href="#pwa-viaggi">Viaggi</a>
+  <a href="#pwa-check">Check Veicolo</a>
+  <a href="#pwa-segnalazione">Segnala Danno</a>
+  <a href="#pwa-ticket">I Miei Ticket</a>
+  <div class="nav-section">Appendice</div>
+  <a href="#impostazioni">Impostazioni</a>
+  <a href="#email-smtp">Email SMTP</a>
+  <a href="#indennita-trasferta">Indennità Trasferta</a>
+  <a href="#gestione-ruoli">Gestione Ruoli</a>
+  <a href="#architettura">Visione del Progetto</a>
+  <a href="#flussi">Flussi Operativi</a>
+  <a href="#faq">Domande Frequenti</a>
+ </nav>
+</aside>
+
+<div class="main">
+<div class="page-header">
+ <h1>Guida Utente Completa</h1>
+ <p>Manuale operativo per il gestionale Fini Viaggi. Ogni funzionalità è spiegata nel dettaglio con screenshot, istruzioni passo per passo, esempi pratici e consigli d'uso. Questa guida è pensata per aiutarvi ad utilizzare il sistema al meglio fin dal primo giorno.</p>
+</div>
+
+<div class="content">
+
+<!-- ==================== ACCESSO ==================== -->
+<div class="section" id="accesso">
+ <h2 class="section-title">Accesso al Sistema</h2>
+ <p class="section-desc">Il gestionale Fini Viaggi è composto da due interfacce distinte, ciascuna pensata per un tipo di utente diverso.</p>
+
+ <p><strong>Pannello Web</strong> (per Amministratori e Operatori) &mdash; Si accede dal computer tramite browser (Chrome, Firefox, Safari o Edge). È l'interfaccia completa dove si gestiscono clienti, preventivi, fatture, viaggi, veicoli, officina, personale e impostazioni.</p>
+ <p><strong>App Autisti (PWA)</strong> (per Autisti e Meccanici) &mdash; Si accede dallo smartphone. È un'app leggera e veloce pensata per chi è in movimento: permette di vedere i viaggi assegnati, fare il check del veicolo, segnalare danni e consultare i propri ticket.</p>
+
+ <h3 class="section-subtitle">Come effettuare il login</h3>
+
+ <div class="screenshot-wrap">
+  <div class="callout-container">
+   <img src="screenshots/01b-login-compilato.png" alt="Login">
+   <span class="callout" style="top:38%; left:48%">1</span>
+   <span class="callout" style="top:50%; left:48%">2</span>
+   <span class="callout" style="top:62%; left:48%">3</span>
+  </div>
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Schermata di Login del Pannello Web
+  </div>
+ </div>
+
+ <ol class="callout-list">
+  <li><span class="num">1</span><span><strong>Email</strong> &mdash; Inserire l'indirizzo email che vi è stato comunicato dall'amministratore del sistema. Ad esempio: <code>mario.rossi@finiviaggi.it</code></span></li>
+  <li><span class="num">2</span><span><strong>Password</strong> &mdash; Inserire la password assegnata. La password è sensibile a maiuscole/minuscole, quindi fate attenzione.</span></li>
+  <li><span class="num">3</span><span><strong>Accedi</strong> &mdash; Cliccate questo pulsante per entrare. Se le credenziali sono corrette, verrete portati alla Dashboard. Se sono errate, apparirà un messaggio di errore in rosso.</span></li>
+ </ol>
+
+ <div class="info-box tip">
+  <strong>La sessione resta attiva per 7 giorni</strong>
+  Dopo il login, il sistema ricorda la vostra sessione. Non dovrete re-inserire email e password ogni volta che aprite il browser. Dopo 7 giorni di inattività, il sistema vi chiede di ri-effettuare il login per sicurezza.
+ </div>
+
+ <div class="info-box warning">
+  <strong>Non riuscite ad accedere?</strong>
+  Se avete dimenticato la password o l'email non funziona, contattate l'amministratore del sistema. Solo l'amministratore può resettare le credenziali di accesso.
+ </div>
+</div>
+
+<!-- ==================== RUOLI ==================== -->
+<div class="section" id="ruoli">
+ <h2 class="section-title">Ruoli e Permessi</h2>
+ <p class="section-desc">Ogni utente del sistema ha un ruolo assegnato che determina quali sezioni può vedere e quali operazioni può compiere. Questo garantisce che ognuno veda solo ciò che gli serve, senza rischi di modifiche accidentali.</p>
+
+ <table>
+  <thead>
+   <tr><th>Ruolo</th><th>Dove accede</th><th>Cosa può fare</th></tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td><span class="role-badge admin">Amministratore</span></td>
+    <td>Pannello Web</td>
+    <td>Ha accesso <strong>totale</strong> al sistema. Può creare e cancellare utenti, approvare spese, gestire fatture, modificare le impostazioni, e fare qualsiasi operazione su qualsiasi sezione. È il "super utente" del gestionale.</td>
+   </tr>
+   <tr>
+    <td><span class="role-badge operator">Operatore</span></td>
+    <td>Pannello Web</td>
+    <td>Gestisce le operazioni quotidiane: crea preventivi, organizza viaggi, gestisce clienti e veicoli, approva o rifiuta le spese dei dipendenti. <strong>Non può</strong> creare/eliminare utenti, né accedere alle impostazioni di sistema.</td>
+   </tr>
+   <tr>
+    <td><span class="role-badge driver">Autista</span></td>
+    <td>App PWA (telefono)</td>
+    <td>Vede solo i <strong>propri</strong> viaggi assegnati. Può avviare è completare un viaggio, fare il check del veicolo prima/dopo il servizio, segnalare danni con foto, e consultare i propri ticket aperti. <strong>Non può</strong> accedere al pannello web.</td>
+   </tr>
+   <tr>
+    <td><span class="role-badge mechanic">Meccanico</span></td>
+    <td>App PWA (telefono)</td>
+    <td>Simile all'autista: può segnalare danni, fare check veicoli e consultare i ticket. È pensato per chi lavora in officina e ha bisogno di registrare problemi direttamente dal campo.</td>
+   </tr>
+   <tr>
+    <td><span class="role-badge" style="background:#f3e8ff;color:#6b21a8">Ruolo Custom</span></td>
+    <td>Pannello Web</td>
+    <td>L'amministratore può creare <strong>ruoli personalizzati</strong> (es. "Lavaggio", "Barbiere", "Coordinatore") dalla sezione Impostazioni &rarr; Gestione Ruoli. Per ogni ruolo custom si configurano le sezioni accessibili (Dashboard, Veicoli, Viaggi, ecc.), così ogni figura aziendale vede solo ciò che le serve.</td>
+   </tr>
+  </tbody>
+ </table>
+
+ <div class="info-box note">
+  <strong>Esempio pratico</strong>
+  Maria (Operatrice) crea un preventivo per un cliente e pianifica il viaggio. Giuseppe (Autista) riceve il viaggio sull'app del telefono, lo vede nella sua lista, e quando è il momento lo avvia. Alla fine del viaggio, Giuseppe nota un graffio sul bus e lo segnala dall'app con una foto. Il ticket arriva in officina dove Salvatore (Meccanico) lo prende in carico.
+ </div>
+
+ <div class="info-box tip">
+  <strong>Ruoli illimitati</strong>
+  Non siete limitati ai 4 ruoli di sistema. Potete creare quanti ruoli volete per rispecchiare la vostra struttura aziendale. Ogni ruolo custom ha accesso completo al pannello web, ma solo alle sezioni che l'admin ha abilitato. Vedi la sezione <a href="#gestione-ruoli" style="color:inherit;text-decoration:underline">Gestione Ruoli</a> per istruzioni dettagliate.
+ </div>
+</div>
+
+<!-- ==================== DASHBOARD ==================== -->
+<div class="section" id="dashboard">
+ <h2 class="section-title">Dashboard</h2>
+ <p class="section-desc">La Dashboard è la prima pagina che vedete dopo il login. Pensatela come il "cruscotto" del gestionale: vi mostra a colpo d'occhio tutto ciò che serve sapere per la giornata operativa.</p>
+
+ <div class="screenshot-wrap">
+  <div class="callout-container">
+   <img src="screenshots/02-dashboard.png" alt="Dashboard">
+   <span class="callout" style="top:5%; left:5%">1</span>
+   <span class="callout" style="top:14%; left:30%">2</span>
+   <span class="callout" style="top:26%; left:30%">3</span>
+   <span class="callout" style="top:39%; left:30%">4</span>
+   <span class="callout" style="top:5%; left:90%">5</span>
+  </div>
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Dashboard principale &mdash; il centro di controllo operativo
+  </div>
+ </div>
+
+ <ol class="callout-list">
+  <li><span class="num">1</span><span><strong>Menu laterale di navigazione</strong> &mdash; Presente in tutte le pagine. Cliccando sulle voci del menu (Dashboard, Calendario, Clienti, Viaggi, Veicoli, Servizi, Preventivi, Fatture, Personale, Officina, Manutenzione, Analytics, Impostazioni) navigate tra le diverse sezioni.</span></li>
+  <li><span class="num">2</span><span><strong>Card statistiche riga 1</strong> &mdash; Quattro card KPI: <strong>Viaggi Oggi</strong> (quanti in corso/programmati), <strong>Veicoli Disponibili</strong> (disponibili su totale, quanti in uso e manutenzione), <strong>Clienti Attivi</strong> (totale con variazione mensile), <strong>Fatturato Mese</strong> (importo con percentuale rispetto al mese precedente).</span></li>
+  <li><span class="num">3</span><span><strong>Card statistiche riga 2</strong> &mdash; Altre quattro card: <strong>Preventivi Inviati</strong> (con tasso di conversione), <strong>Km Totali</strong> (quest'anno), <strong>Ticket Officina</strong> (aperti con urgenti), <strong>Fatture da Incassare</strong> (importo con fatture in attesa).</span></li>
+  <li><span class="num">4</span><span><strong>Grafici</strong> &mdash; <strong>Funnel Preventivi</strong> mostra la distribuzione Bozze/Inviati/Accettati/Rifiutati. <strong>Flotta Veicoli</strong> mostra la composizione della flotta per tipo (Bus, Van, Minivan, Lusso) con percentuale di utilizzo.</span></li>
+  <li><span class="num">5</span><span><strong>Campanella Notifiche</strong> &mdash; In alto a destra, il badge rosso indica le notifiche non lette. Cliccando si apre il pannello notifiche (vedi sezione dedicata).</span></li>
+ </ol>
+
+ <p>Sotto i grafici trovate tre sezioni aggiuntive:</p>
+ <ul>
+  <li><strong>Prossimi Viaggi</strong> &mdash; I viaggi programmati per i prossimi giorni con orario, cliente e percorso</li>
+  <li><strong>Scadenze Documenti</strong> &mdash; Documenti scaduti (rosso) o in scadenza nei prossimi 30 giorni (arancione)</li>
+  <li><strong>Preventivi in Attesa</strong> &mdash; Preventivi inviati al cliente ma non ancora confermati</li>
+ </ul>
+
+ <div class="info-box tip">
+  <strong>Tutto è cliccabile</strong>
+  Nella Dashboard, ogni elemento (viaggi, documenti, ticket, grafici) è un link. Cliccateci sopra per andare direttamente alla pagina di dettaglio e interagire con quell'elemento.
+ </div>
+</div>
+
+<!-- ==================== ANALYTICS ==================== -->
+<div class="section" id="analytics">
+ <h2 class="section-title">Analytics e KPI</h2>
+ <p class="section-desc">La pagina Analytics offre una panoramica completa delle performance aziendali con grafici interattivi, KPI in tempo reale e la possibilità di filtrare per periodo. È divisa in 4 tab tematiche.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/13-analytics-vendite.png" alt="Analytics Vendite">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Analytics &mdash; Tab Vendite con funnel preventivi, distribuzione stati e KPI fatturato
+  </div>
+ </div>
+
+ <p>In alto trovate <strong>4 card KPI principali</strong> sempre visibili: Fatturato mese, Preventivi (con tasso conversione), Viaggi Completati (con km totali), Clienti Attivi (con nuovi del mese). Il <strong>filtro periodo</strong> in alto a destra permette di selezionare: Ultima settimana, Ultimo mese, Ultimo trimestre, Ultimo anno.</p>
+
+ <h3 class="section-subtitle">Tab Vendite</h3>
+ <ul>
+  <li><strong>Funnel Vendite</strong> &mdash; Grafico a barre orizzontali che mostra il percorso Preventivi &rarr; Inviati &rarr; Accettati</li>
+  <li><strong>Preventivi per Stato</strong> &mdash; Grafico a torta con distribuzione Accettati/Bozze/Inviati/Rifiutati</li>
+  <li><strong>Card fatturato</strong>: Fatturato Anno, Da Incassare (in arancione), Valore Medio Preventivo, Preventivi in Attesa</li>
+ </ul>
+
+ <h3 class="section-subtitle">Tab Operativo</h3>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/13b-analytics-operativo.png" alt="Analytics Operativo">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Analytics &mdash; Tab Operativo con viaggi per stato e clienti per tipo
+  </div>
+ </div>
+
+ <ul>
+  <li><strong>Viaggi per Stato</strong> &mdash; Grafico a barre: Programmati, In corso, Completati, Annullati</li>
+  <li><strong>Clienti per Tipo</strong> &mdash; Grafico a torta: Aziende vs Privati</li>
+  <li><strong>KPI operativi</strong>: Viaggi Oggi, Viaggi Mese, Viaggi Anno, Km Totali</li>
+ </ul>
+
+ <h3 class="section-subtitle">Tab Flotta</h3>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/13c-analytics-flotta.png" alt="Analytics Flotta">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Analytics &mdash; Tab Flotta con stato veicoli, officina e KPI flotta
+  </div>
+ </div>
+
+ <ul>
+  <li><strong>Stato Flotta</strong> &mdash; Grafico a torta: Disponibili (verde), In uso (blu), Manutenzione (giallo), Fuori servizio (rosso)</li>
+  <li><strong>Officina</strong> &mdash; Riepilogo ticket: aperti, urgenti, risolti questo mese, totale storico</li>
+  <li><strong>KPI flotta</strong>: Veicoli Totali, Veicoli Attivi, Tasso Utilizzo (%), Km Flotta</li>
+ </ul>
+
+ <h3 class="section-subtitle">Tab Personale</h3>
+ <p>Mostra la classifica <strong>Top Clienti</strong> per numero di viaggi completati, con un link diretto alla sezione Personale per le statistiche dettagliate dei dipendenti.</p>
+
+ <div class="info-box tip">
+  <strong>Export Excel</strong>
+  Dalla pagina Analytics è possibile esportare i dati in formato Excel (.xlsx). L'export include fatturato, preventivi, viaggi e statistiche flotta per il periodo selezionato. Utile per report da presentare alla direzione o al commercialista.
+ </div>
+</div>
+
+<!-- ==================== CALENDARIO ==================== -->
+<div class="section" id="calendario">
+ <h2 class="section-title">Calendario Viaggi</h2>
+ <p class="section-desc">Il Calendario offre una vista mensile di tutti i viaggi programmati. Ogni viaggio appare come un blocchetto colorato nel giorno corrispondente, con l'orario di partenza. È la vista ideale per pianificare la settimana e verificare la disponibilità.</p>
+
+ <div class="screenshot-wrap">
+  <div class="callout-container">
+   <img src="screenshots/14-calendario.png" alt="Calendario">
+   <span class="callout" style="top:14%; left:28%">1</span>
+   <span class="callout" style="top:32%; left:47%">2</span>
+   <span class="callout" style="top:14%; left:82%">3</span>
+   <span class="callout" style="top:55%; left:28%">4</span>
+  </div>
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Calendario mensile con viaggi colorati per stato e pannello dettaglio giorno
+  </div>
+ </div>
+
+ <ol class="callout-list">
+  <li><span class="num">1</span><span><strong>Navigazione mese</strong> &mdash; Le frecce &lt; e &gt; cambiano mese. Il pulsante "Oggi" riporta al mese corrente. Il giorno di oggi ha un bordo evidenziato.</span></li>
+  <li><span class="num">2</span><span><strong>Blocchetti viaggio</strong> &mdash; Ogni viaggio appare come un rettangolino colorato con l'orario di partenza. I colori indicano lo stato: <strong>blu</strong> = programmato, <strong>giallo</strong> = in corso, <strong>verde</strong> = completato, <strong>rosso</strong> = annullato. Se un giorno ha più di 3 viaggi, appare "+N altri".</span></li>
+  <li><span class="num">3</span><span><strong>Pannello dettaglio giorno</strong> &mdash; Cliccando su un giorno, a destra appaiono i dettagli: per ogni viaggio vedete orario, stato, cliente, veicolo, percorso e autista. Cliccando si va al dettaglio del viaggio.</span></li>
+  <li><span class="num">4</span><span><strong>Legenda</strong> &mdash; In basso al calendario, i quattro colori con la relativa etichetta.</span></li>
+ </ol>
+
+ <p>Sotto il calendario trovate la sezione <strong>Prossimi Viaggi</strong> con le prossime 6 partenze programmate, ciascuna con data, orario, cliente, veicolo e autista.</p>
+
+ <div class="info-box note">
+  <strong>Nuovo Viaggio dal Calendario</strong>
+  Il pulsante "Nuovo Viaggio" in alto a destra permette di creare un viaggio direttamente dalla vista calendario.
+ </div>
+</div>
+
+<!-- ==================== NOTIFICHE ==================== -->
+<div class="section" id="notifiche">
+ <h2 class="section-title">Notifiche e Alert</h2>
+ <p class="section-desc">Il sistema di notifiche vi avvisa automaticamente di eventi importanti: documenti in scadenza, ticket urgenti in officina, manutenzioni scadute e viaggi del giorno. Le notifiche arrivano sia in tempo reale che tramite job schedulati.</p>
+
+ <div class="screenshot-wrap">
+  <div class="callout-container">
+   <img src="screenshots/15-notifiche.png" alt="Notifiche">
+   <span class="callout" style="top:3%; left:88%">1</span>
+   <span class="callout" style="top:10%; left:78%">2</span>
+  </div>
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Campanella notifiche nell'header con pannello a discesa
+  </div>
+ </div>
+
+ <ol class="callout-list">
+  <li><span class="num">1</span><span><strong>Badge notifiche</strong> &mdash; La campanella in alto a destra mostra un <strong>badge numerico rosso</strong> con il conteggio delle notifiche non lette. Il badge è sempre visibile da qualsiasi pagina del gestionale.</span></li>
+  <li><span class="num">2</span><span><strong>Pannello notifiche</strong> &mdash; Cliccando sulla campanella si apre un pannello a discesa che elenca tutte le notifiche. Per ogni notifica vedete un'<strong>icona colorata</strong> (triangolo arancio = avviso, cerchio blu = info, cerchio rosso = urgente), il <strong>titolo</strong>, un breve <strong>messaggio</strong> e il <strong>conteggio</strong> degli elementi coinvolti.</span></li>
+ </ol>
+
+ <h3 class="section-subtitle">Tipi di notifica</h3>
+ <table>
+  <thead><tr><th>Tipo</th><th>Icona</th><th>Quando appare</th><th>Esempio</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Documenti Scaduti</strong></td><td style="color:var(--danger)">Rosso</td><td>Documenti veicolo/patenti oltre la data di scadenza</td><td>"3 documenti scaduti"</td></tr>
+   <tr><td><strong>Documenti in Scadenza</strong></td><td style="color:var(--warning)">Arancio</td><td>Documenti che scadono nei prossimi 30 giorni</td><td>"2 documenti in scadenza"</td></tr>
+   <tr><td><strong>Ticket Urgenti</strong></td><td style="color:var(--danger)">Rosso</td><td>Ticket officina con priorità alta/urgente</td><td>"1 ticket urgente"</td></tr>
+   <tr><td><strong>Attesa Ricambi</strong></td><td style="color:var(--warning)">Arancio</td><td>Ticket in attesa di ricambi</td><td>"1 ticket in attesa di ricambi"</td></tr>
+   <tr><td><strong>Viaggi Oggi</strong></td><td style="color:var(--accent)">Blu</td><td>Viaggi programmati per la giornata</td><td>"1 viaggio programmato per oggi"</td></tr>
+   <tr><td><strong>Manutenzioni Scadute</strong></td><td style="color:var(--danger)">Rosso</td><td>Programmi di manutenzione oltre la scadenza</td><td>"2 manutenzioni scadute"</td></tr>
+   <tr><td><strong>Preventivi in Scadenza</strong></td><td style="color:var(--warning)">Arancio</td><td>Preventivi inviati che stanno per scadere</td><td>"1 preventivo in scadenza"</td></tr>
+  </tbody>
+ </table>
+
+ <h3 class="section-subtitle">Notifiche Automatiche (Job Schedulati)</h3>
+ <p>Oltre alle notifiche in tempo reale, il sistema esegue dei <strong>controlli automatici programmati</strong>:</p>
+ <table>
+  <thead><tr><th>Job</th><th>Orario</th><th>Cosa controlla</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Scadenze Documenti</strong></td><td>Ogni giorno alle 7:00</td><td>Documenti veicoli e patenti autisti in scadenza/scaduti. Crea notifiche e invia email.</td></tr>
+   <tr><td><strong>Alert Manutenzione</strong></td><td>Ogni giorno alle 7:30</td><td>Programmi di manutenzione in scadenza (entro 14 giorni) o scaduti.</td></tr>
+   <tr><td><strong>Follow-up Preventivi</strong></td><td>Ogni lunedì alle 8:00</td><td>Preventivi inviati che si avvicinano alla scadenza o l'hanno superata.</td></tr>
+   <tr><td><strong>Indennità Trasferta</strong></td><td>Ogni giorno alle 23:00</td><td>Genera automaticamente le indennità per i viaggi completati nella giornata.</td></tr>
+  </tbody>
+ </table>
+
+ <div class="info-box note">
+  <strong>Email automatiche</strong>
+  Se avete configurato l'SMTP nella sezione Impostazioni &rarr; Email, i job schedulati invieranno anche un'email riepilogativa all'indirizzo aziendale. Vedi la sezione <a href="#email-smtp">Email SMTP</a> per la configurazione.
+ </div>
+</div>
+
+<!-- ==================== CLIENTI ==================== -->
+<div class="section" id="clienti">
+ <h2 class="section-title">Gestione Clienti</h2>
+ <p class="section-desc">Questa sezione è il vostro CRM (Customer Relationship Management) &mdash; il luogo dove registrate e gestite tutti i clienti della vostra azienda. Ogni preventivo, fattura e viaggio sarà sempre collegato a un cliente, quindi è importante tenere questa anagrafica aggiornata.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/03-clienti-lista.png" alt="Lista Clienti">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista clienti con barra di ricerca, filtro tipo e pulsante "Nuovo Cliente"
+  </div>
+ </div>
+
+ <h3 class="section-subtitle">Cosa vedete nella lista</h3>
+ <p>La tabella mostra tutti i clienti registrati. Per ogni cliente vedete: <strong>Nome</strong> (o Ragione Sociale per le aziende), <strong>Tipo</strong> (Privato o Azienda), <strong>Email</strong>, <strong>Telefono</strong> e le <strong>azioni disponibili</strong>. La lista è paginata: se avete molti clienti, usate i pulsanti "Precedente" e "Successivo" in fondo alla pagina per sfogliarla.</p>
+ <p>In alto trovate la <strong>barra di ricerca</strong> &mdash; iniziate a digitare il nome, l'email o la ragione sociale e la lista si filtrerà automaticamente. Accanto c'è il <strong>filtro tipo</strong> per vedere solo i privati o solo le aziende.</p>
+
+ <h3 class="section-subtitle">Due tipi di cliente</h3>
+ <table>
+  <thead><tr><th>Tipo</th><th>Campi specifici</th><th>Esempio</th></tr></thead>
+  <tbody>
+   <tr>
+    <td><strong>Privato</strong></td>
+    <td>Nome, Cognome, Codice Fiscale, Telefono, Email, Indirizzo</td>
+    <td>Mario Rossi, trasferimento privato per vacanza</td>
+   </tr>
+   <tr>
+    <td><strong>Azienda</strong></td>
+    <td>Ragione Sociale, Partita IVA, Codice SDI, PEC, Nome Referente, Telefono, Email, Indirizzo</td>
+    <td>Hotel Grand Vesuvio Srl, transfer ospiti</td>
+   </tr>
+  </tbody>
+ </table>
+
+ <h4>Come creare un nuovo cliente</h4>
+ <ol class="steps">
+  <li>Cliccare il pulsante <strong>"Nuovo Cliente"</strong> in alto a destra nella lista clienti</li>
+  <li>Si apre un modulo. Per prima cosa selezionate il <strong>tipo</strong>: Privato o Azienda. I campi del modulo cambieranno in base alla scelta.</li>
+  <li>Compilate tutti i <strong>campi obbligatori</strong> (quelli contrassegnati con *). Per i privati: nome, cognome e almeno un contatto. Per le aziende: ragione sociale e P.IVA.</li>
+  <li>Cliccate <strong>"Salva"</strong>. Il cliente apparirà immediatamente nella lista.</li>
+ </ol>
+
+ <h3 class="section-subtitle">Dettaglio Cliente</h3>
+ <p>Cliccando sulla <strong>riga di un cliente</strong> nella tabella (non sui pulsanti azione, ma sulla riga stessa), si apre la pagina di dettaglio.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/03b-clienti-dettaglio.png" alt="Dettaglio Cliente">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Pagina dettaglio cliente con dati anagrafici, preventivi, fatture e viaggi collegati
+  </div>
+ </div>
+
+ <p>Nella pagina dettaglio trovate:</p>
+ <ul>
+  <li><strong>Dati anagrafici</strong> &mdash; Tutte le informazioni del cliente, modificabili cliccando "Modifica"</li>
+  <li><strong>Preventivi</strong> &mdash; Tutti i preventivi creati per questo cliente, con stato e importo</li>
+  <li><strong>Fatture</strong> &mdash; Tutte le fatture emesse a questo cliente</li>
+  <li><strong>Viaggi</strong> &mdash; Tutti i viaggi effettuati per questo cliente</li>
+ </ul>
+
+ <div class="info-box note">
+  <strong>Relazioni tra entità</strong>
+  Questo è un concetto chiave: un cliente è il punto di partenza di tutto. Dal cliente si creano i preventivi. Dal preventivo accettato si crea la fattura. Dal preventivo si pianifica il viaggio. Dalla pagina dettaglio di un cliente potete navigare direttamente a qualsiasi preventivo, fattura o viaggio ad esso collegato &mdash; basta cliccare sulla riga corrispondente.
+ </div>
+
+ <h4>Come eliminare un cliente</h4>
+ <p>Nella lista clienti, sulla riga del cliente che volete eliminare, cliccate il pulsante azioni (tre puntini) e selezionate "Elimina". Vi verrà chiesta conferma. <strong>L'eliminazione è "soft"</strong> &mdash; il cliente viene disattivato ma non cancellato dal database, così lo storico (preventivi, fatture, viaggi) resta intatto.</p>
+</div>
+
+<!-- ==================== VEICOLI ==================== -->
+<div class="section" id="veicoli">
+ <h2 class="section-title">Veicoli e Documenti</h2>
+ <p class="section-desc">Qui gestite l'intera flotta di veicoli dell'azienda. Per ogni veicolo potete tracciare lo stato operativo, i chilometri, e soprattutto gestire lo scadenziario di tutti i documenti (assicurazioni, revisioni, bolli, ecc.) con alert automatici.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/04-veicoli-lista.png" alt="Lista Veicoli">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista veicoli con marca, modello, targa, stato operativo e chilometraggio
+  </div>
+ </div>
+
+ <h3 class="section-subtitle">Stati del veicolo</h3>
+ <p>Ogni veicolo ha uno <strong>stato operativo</strong> che indica se è pronto all'uso o meno:</p>
+ <table>
+  <thead><tr><th>Stato</th><th>Colore</th><th>Significato</th><th>Quando si usa</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Disponibile</strong></td><td style="color:var(--success)">Verde</td><td>Il veicolo è pronto</td><td>Non è assegnato a nessun viaggio, non è in officina</td></tr>
+   <tr><td><strong>In Uso</strong></td><td style="color:var(--accent)">Blu</td><td>Assegnato a un viaggio</td><td>Un viaggio è in corso con questo veicolo</td></tr>
+   <tr><td><strong>Manutenzione</strong></td><td style="color:var(--warning)">Arancione</td><td>In officina</td><td>Il veicolo ha un ticket aperto ed è fermo per riparazione</td></tr>
+   <tr><td><strong>Fuori Servizio</strong></td><td style="color:var(--danger)">Rosso</td><td>Non utilizzabile</td><td>Il veicolo è radiato, venduto, o non operativo per lungo periodo</td></tr>
+  </tbody>
+ </table>
+
+ <h3 class="section-subtitle">Dettaglio Veicolo e Scadenziario</h3>
+ <p>Cliccando sulla riga di un veicolo si apre il dettaglio con le informazioni complete e, soprattutto, la <strong>tab Documenti</strong>.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/04b-veicoli-dettaglio.png" alt="Dettaglio Veicolo">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Dettaglio veicolo con tab Documenti per lo scadenziario
+  </div>
+ </div>
+
+ <h4>Come aggiungere un documento</h4>
+ <ol class="steps">
+  <li>Nella pagina dettaglio veicolo, selezionate la tab <strong>"Documenti"</strong></li>
+  <li>Cliccate <strong>"Aggiungi Documento"</strong></li>
+  <li>Selezionate il <strong>tipo</strong>: Assicurazione RCA, Kasko, Revisione, Bollo, Tachigrafo, Certificato ATP, Licenza, o Altro</li>
+  <li>Inserite la <strong>data di scadenza</strong> &mdash; questo è il campo più importante: il sistema userà questa data per generare gli alert</li>
+  <li>Inserite i <strong>giorni di preavviso</strong> (es. 30): quanti giorni prima della scadenza volete essere avvisati. I documenti in scadenza appariranno nella Dashboard in arancione.</li>
+  <li>Opzionale: aggiungete <strong>note</strong> e allegate un <strong>file</strong> (scansione del documento)</li>
+  <li>Cliccate <strong>"Salva"</strong></li>
+ </ol>
+
+ <div class="info-box warning">
+  <strong>Documenti scaduti nella Dashboard</strong>
+  Se un documento supera la data di scadenza senza essere aggiornato, apparirà in <strong>rosso</strong> nella Dashboard principale. È fondamentale tenere aggiornate le scadenze per evitare sanzioni e fermi operativi.
+ </div>
+</div>
+
+<!-- ==================== SERVIZI ==================== -->
+<div class="section" id="servizi">
+ <h2 class="section-title">Catalogo Servizi</h2>
+ <p class="section-desc">I servizi rappresentano i <strong>tipi di prestazione</strong> che offrite ai clienti. Ad esempio: "Transfer Aeroporto", "Servizio Giornaliero Turistico", "Navetta Matrimonio", "Shuttle Aziendale". Quando create un preventivo, selezionerete uno di questi servizi.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/05-servizi-lista.png" alt="Servizi">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Catalogo servizi con nome, prezzi e toggle attivo/inattivo
+  </div>
+ </div>
+
+ <p>Per ogni servizio potete definire:</p>
+ <ul>
+  <li><strong>Nome</strong> e <strong>Descrizione</strong> &mdash; Come appare al momento della creazione del preventivo</li>
+  <li><strong>Prezzo Base</strong> &mdash; Una quota fissa applicata a prescindere (es. 50&euro; di uscita minima)</li>
+  <li><strong>Prezzo al km</strong> &mdash; La componente variabile basata sulla distanza (es. 1.80&euro;/km)</li>
+  <li><strong>Prezzo all'ora</strong> &mdash; La componente variabile basata sul tempo (es. 35&euro;/ora)</li>
+  <li><strong>Attivo/Inattivo</strong> &mdash; Il toggle permette di disattivare temporaneamente un servizio senza eliminarlo. I servizi inattivi non appaiono nella creazione dei preventivi.</li>
+ </ul>
+
+ <div class="info-box tip">
+  <strong>Consiglio</strong>
+  Create un servizio per ogni tipo di prestazione ricorrente. In questo modo, quando create un preventivo, selezionate il servizio e i prezzi base vengono precompilati, velocizzando notevolmente il lavoro.
+ </div>
+</div>
+
+<!-- ==================== PREVENTIVI ==================== -->
+<div class="section" id="preventivi">
+ <h2 class="section-title">Preventivi</h2>
+ <p class="section-desc">Il cuore commerciale del gestionale. Qui create i preventivi per i clienti con un sistema di calcolo avanzato che combina fino a 4 componenti di prezzo diverse: tariffa a km, tariffa giornaliera, tariffa oraria e costi fissi. Questo vi permette di gestire qualsiasi tipo di servizio, dal semplice transfer al tour di più giorni.</p>
+
+ <h3 class="section-subtitle">Ciclo di Vita del Preventivo</h3>
+ <p>Ogni preventivo attraversa questi stati:</p>
+ <div class="workflow">
+  <span class="workflow-step draft">Bozza</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step sent">Inviato</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step accepted">Accettato</span>
+ </div>
+ <div class="workflow" style="margin-top:4px;margin-left:220px">
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step rejected">Rifiutato</span>
+  <span style="font-size:12px;color:var(--text-muted)">(con causale)</span>
+ </div>
+ <div class="workflow" style="margin-top:4px;margin-left:220px">
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step expired">Scaduto</span>
+  <span style="font-size:12px;color:var(--text-muted)">(automatico)</span>
+ </div>
+
+ <ul>
+  <li><strong>Bozza</strong> &mdash; Il preventivo è in preparazione, potete modificarlo liberamente</li>
+  <li><strong>Inviato</strong> &mdash; Avete comunicato il preventivo al cliente, siete in attesa di risposta</li>
+  <li><strong>Accettato</strong> &mdash; Il cliente ha confermato. Da qui potete creare fattura e/o viaggio</li>
+  <li><strong>Rifiutato</strong> &mdash; Il cliente ha declinato. Vi viene chiesta una <em>causale</em> (prezzo troppo alto, date non disponibili, ecc.) utile per analisi future</li>
+  <li><strong>Scaduto</strong> &mdash; Superata la data di validità senza risposta</li>
+ </ul>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/06-preventivi-lista.png" alt="Lista Preventivi">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista preventivi con stato, cliente, importo e azioni rapide (invia, accetta, rifiuta, duplica)
+  </div>
+ </div>
+
+ <h3 class="section-subtitle">Come creare un preventivo</h3>
+ <ol class="steps">
+  <li><strong>Selezionare il Cliente</strong> &mdash; Scegliete dal menu a tendina. Se il cliente non esiste, dovete prima crearlo nella sezione Clienti.</li>
+  <li><strong>Selezionare il Servizio</strong> &mdash; Il tipo di prestazione. I prezzi base del servizio verranno precompilati.</li>
+  <li><strong>Inserire Origine e Destinazione</strong> &mdash; Iniziate a digitare l'indirizzo e il sistema vi suggerirà gli indirizzi tramite Google Maps. Selezionandone uno, il sistema calcola automaticamente la <strong>distanza in km</strong> e il <strong>tempo di percorrenza</strong>.</li>
+  <li><strong>Configurare le Tariffe</strong> &mdash; Questo è il punto chiave. Potete usare una, due, tre o tutte e quattro le componenti di prezzo a seconda del tipo di servizio:
+   <ul>
+    <li><strong>Tariffa a Distanza</strong>: Km stimati x Prezzo/km = Costo km. Usatela per i transfer.</li>
+    <li><strong>Tariffa Giornaliera</strong>: N. giorni x Tariffa/giorno = Costo giornaliero. Usatela per tour di più giorni.</li>
+    <li><strong>Tariffa Oraria</strong>: N. ore x Tariffa/ora = Costo orario. Usatela per servizi a disposizione.</li>
+    <li><strong>Costi Fissi</strong>: Aggiungete singole voci come ZTL, pedaggi, parcheggi, traghetti, alloggio autista, pasti, guide turistiche. Per ogni voce inserite descrizione e importo.</li>
+   </ul>
+  </li>
+  <li><strong>Verificare il Riepilogo</strong> &mdash; Il sistema calcola automaticamente: Subtotale = Costo km + Costo giornaliero + Costo orario + Costi fissi. Aggiungete il margine e l'IVA per ottenere il totale finale.</li>
+  <li><strong>Salvare</strong> &mdash; Il preventivo viene salvato in stato Bozza. Potrete modificarlo finché non lo inviate.</li>
+ </ol>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/06b-preventivi-dettaglio.png" alt="Dettaglio Preventivo">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Dettaglio preventivo con breakdown costi, azioni e preventivi simili
+  </div>
+ </div>
+
+ <h4>Preventivi Simili</h4>
+ <p>Nella pagina dettaglio, il pannello <strong>"Preventivi Simili"</strong> mostra automaticamente preventivi precedenti che hanno origine e destinazione simili. Questo vi permette di <strong>verificare la coerenza dei prezzi</strong>: se per lo stesso percorso avete già fatto un preventivo a 800&euro;, e il nuovo è a 1200&euro;, potete capire subito se c'è un errore o se il prezzo è giustificato da servizi aggiuntivi.</p>
+
+ <h4>Consuntivazione</h4>
+ <p>Quando il viaggio collegato al preventivo viene completato, nella pagina dettaglio appare la sezione <strong>"Consuntivo"</strong> che confronta:</p>
+ <ul>
+  <li>Km <strong>preventivati</strong> vs Km <strong>effettivi</strong></li>
+  <li>Giorni/Ore <strong>stimati</strong> vs <strong>reali</strong></li>
+  <li>Costi fissi <strong>previsti</strong> vs <strong>reali</strong></li>
+  <li><strong>Differenza</strong>: positiva = avete guadagnato più del previsto, negativa = avete perso margine</li>
+ </ul>
+
+ <div class="info-box tip">
+  <strong>Duplica un preventivo</strong>
+  Se un cliente vi chiede una variante (es. stesso percorso ma con bus più grande), usate la funzione <strong>"Duplica"</strong> invece di creare tutto da zero. Il preventivo viene copiato con tutti i dati, e voi dovete solo modificare le differenze.
+ </div>
+</div>
+
+<!-- ==================== FATTURE ==================== -->
+<div class="section" id="fatture">
+ <h2 class="section-title">Fatture</h2>
+ <p class="section-desc">La sezione fatturazione gestisce l'intero ciclo dalla creazione alla registrazione del pagamento. Il modo più veloce per creare una fattura è partire da un preventivo accettato, così i dati vengono precompilati automaticamente.</p>
+
+ <h3 class="section-subtitle">Ciclo di Vita</h3>
+ <div class="workflow">
+  <span class="workflow-step draft">Bozza</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step sent">Inviata</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step paid">Pagata</span>
+ </div>
+ <p style="margin-top:8px">Oppure: Inviata &rarr; <span class="workflow-step expired" style="display:inline">Scaduta</span> (se non pagata entro la scadenza) oppure &rarr; <span class="workflow-step cancelled" style="display:inline">Annullata</span></p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/07-fatture-lista.png" alt="Lista Fatture">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista fatture con statistiche fatturato in alto e tabella con filtri
+  </div>
+ </div>
+
+ <h4>Come creare una fattura da preventivo (metodo consigliato)</h4>
+ <ol class="steps">
+  <li>Dalla lista fatture, cliccate <strong>"Crea da Preventivo"</strong></li>
+  <li>Selezionate il preventivo accettato dall'elenco</li>
+  <li>Il modulo si precompila automaticamente: cliente, righe fattura (descrizione, quantità, prezzi), importo totale. Verificate che tutto sia corretto.</li>
+  <li>Aggiungete eventuale <strong>numero fattura</strong>, <strong>data scadenza</strong> e <strong>metodo di pagamento</strong> previsto (Contanti, Bonifico, Carta, Assegno)</li>
+  <li>Cliccate <strong>"Salva"</strong> &mdash; la fattura viene creata in stato Bozza</li>
+ </ol>
+
+ <h4>Registrare un pagamento</h4>
+ <p>Quando il cliente paga, dalla pagina dettaglio fattura cliccate <strong>"Registra Pagamento"</strong>. Vi verrà chiesto di inserire la <strong>data di pagamento</strong> e il <strong>metodo</strong> (Contanti, Bonifico, Carta, Assegno). La fattura passerà allo stato "Pagata".</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/07b-fatture-dettaglio.png" alt="Dettaglio Fattura">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Dettaglio fattura con righe, stato pagamento e collegamento al preventivo originale
+  </div>
+ </div>
+
+ <div class="info-box note">
+  <strong>Collegamento Preventivo ↔ Fattura</strong>
+  Se la fattura è stata creata da un preventivo, nella pagina dettaglio vedrete un link diretto al preventivo originale (e viceversa). Questo vi permette di risalire facilmente alla storia commerciale completa.
+ </div>
+</div>
+
+<!-- ==================== VIAGGI ==================== -->
+<div class="section" id="viaggi">
+ <h2 class="section-title">Viaggi</h2>
+ <p class="section-desc">Qui pianificate e gestite i viaggi operativi: assegnate il veicolo e l'autista, definite le tappe (waypoint), e tracciate lo stato dall'inizio alla fine. I viaggi possono essere collegati a un preventivo e a una fattura per avere la tracciabilità completa.</p>
+
+ <h3 class="section-subtitle">Ciclo di Vita</h3>
+ <div class="workflow">
+  <span class="workflow-step draft">Programmato</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step progress">In Corso</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step completed">Completato</span>
+  <span class="workflow-arrow">/</span>
+  <span class="workflow-step cancelled">Annullato</span>
+ </div>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/08-viaggi-lista.png" alt="Lista Viaggi">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista viaggi con data, cliente, percorso, autista, veicolo e stato
+  </div>
+ </div>
+
+ <h4>Come creare un viaggio</h4>
+ <ol class="steps">
+  <li>Cliccate <strong>"Nuovo Viaggio"</strong></li>
+  <li>Selezionate il <strong>Cliente</strong></li>
+  <li>Selezionate il <strong>Veicolo</strong> &mdash; il sistema mostra solo quelli con stato "Disponibile"</li>
+  <li>Selezionate l'<strong>Autista</strong> assegnato</li>
+  <li>Collegate un <strong>Preventivo</strong> (opzionale ma consigliato per la tracciabilità)</li>
+  <li>Inserite <strong>Data/ora partenza</strong> e <strong>Data/ora arrivo previsto</strong></li>
+  <li>Aggiungete i <strong>Waypoint</strong> (tappe): per ogni tappa inserite l'indirizzo (con autocompletamento Google Maps), l'ordine e l'ora prevista di arrivo. Esempio: Roma Termini &rarr; Sosta Firenze (1 ora) &rarr; Milano Malpensa</li>
+  <li>Cliccate <strong>"Salva"</strong></li>
+ </ol>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/08b-viaggi-dettaglio.png" alt="Dettaglio Viaggio">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Dettaglio viaggio con waypoint, info cliente/veicolo/autista e collegamenti
+  </div>
+ </div>
+
+ <div class="info-box note">
+  <strong>L'autista vede il viaggio sulla PWA</strong>
+  Non appena create un viaggio e assegnate un autista, quel viaggio apparirà automaticamente nell'app dell'autista. L'autista potrà vederlo nella lista "Programmati", aprire i dettagli, usare la navigazione Google Maps per ogni tappa, e segnare l'arrivo.
+ </div>
+</div>
+
+<!-- ==================== OFFICINA ==================== -->
+<div class="section" id="officina">
+ <h2 class="section-title">Officina</h2>
+ <p class="section-desc">Il modulo officina gestisce tutti i ticket di manutenzione dei veicoli. I ticket possono essere aperti dagli autisti (via PWA, con foto del danno) o dagli operatori (dal pannello web). Ogni ticket traccia l'intero ciclo: dall'apertura alla risoluzione, passando per assegnazione, ricambi, costi e fermo macchina.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/09-officina-lista.png" alt="Officina Dashboard">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Dashboard officina con 4 statistiche, carico meccanici e lista ticket filtrabili
+  </div>
+ </div>
+
+ <p>In alto vedete le <strong>4 card statistiche</strong>: ticket attivi totali, ticket urgenti (alta/urgente priorità), ticket in attesa ricambi, e ticket risolti nel mese corrente. Sotto trovate il <strong>carico meccanici</strong> &mdash; quanti ticket ha assegnato ogni meccanico &mdash; utile per bilanciare il lavoro.</p>
+
+ <h3 class="section-subtitle">Ciclo di Vita del Ticket</h3>
+ <div class="workflow">
+  <span class="workflow-step draft">Aperto</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step sent">Assegnato</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step progress">In Lavorazione</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step expired">Attesa Ricambi</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step completed">Risolto</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step accepted">Chiuso</span>
+ </div>
+
+ <h3 class="section-subtitle">Dettaglio Ticket</h3>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/09b-officina-dettaglio.png" alt="Dettaglio Ticket">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Dettaglio ticket completo: stato, ricambi, manodopera, costi, commenti e foto
+  </div>
+ </div>
+
+ <p>Nel dettaglio di un ticket trovate:</p>
+ <ul>
+  <li><strong>Info generali</strong>: veicolo, autista che ha segnalato, data apertura, priorità</li>
+  <li><strong>Stato</strong>: con pulsanti per avanzare (Assegna, In Lavorazione, Attesa Ricambi, Risolvi, Chiudi)</li>
+  <li><strong>Assegnazione meccanico</strong>: scegliete il meccanico dalla lista, vedendo quanti ticket ha già in carico</li>
+  <li><strong>Fermo macchina</strong>: inserite data inizio e fine fermo &mdash; il sistema calcola i giorni</li>
+  <li><strong>Ricambi</strong>: aggiungete ogni ricambio con codice, nome, quantità, prezzo unitario e fornitore. Il sistema calcola il totale ricambi.</li>
+  <li><strong>Manodopera</strong>: inserite le ore lavorate e la tariffa oraria. Il sistema calcola il costo manodopera.</li>
+  <li><strong>Costi esterni</strong>: se avete portato il veicolo in un'officina esterna, inserite il costo qui.</li>
+  <li><strong>Riepilogo costi</strong>: Ricambi + Manodopera + Esterno = <strong>Totale</strong></li>
+  <li><strong>Commenti</strong>: un thread di discussione dove meccanici e operatori possono scambiarsi informazioni</li>
+  <li><strong>Foto</strong>: galleria delle foto allegate (scattate dall'autista al momento della segnalazione)</li>
+ </ul>
+</div>
+
+<!-- ==================== MANUTENZIONE PROGRAMMATA ==================== -->
+<div class="section" id="manutenzione">
+ <h2 class="section-title">Manutenzione Programmata</h2>
+ <p class="section-desc">Questo modulo gestisce la manutenzione preventiva della flotta. Potete creare programmi di manutenzione ricorrenti (es. tagliando ogni 30.000 km o 365 giorni) e registrare gli interventi effettivamente eseguiti, con costi e meccanico assegnato.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/16-manutenzione-programmi.png" alt="Manutenzione Programmi">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Tab Programmi: lista delle manutenzioni periodiche con scadenze e intervalli
+  </div>
+ </div>
+
+ <p>In alto vedete <strong>4 card statistiche</strong>: Programmi Attivi (su totale), Interventi Pendenti (programmati + in corso), Scaduti (programmi oltre la data di scadenza), Completati Mese.</p>
+
+ <h3 class="section-subtitle">Tab Programmi</h3>
+ <p>I programmi definiscono le manutenzioni ricorrenti. Per ogni programma vedete:</p>
+ <ul>
+  <li><strong>Veicolo</strong> &mdash; Marca, modello e targa</li>
+  <li><strong>Tipo</strong> &mdash; Programmata (ordinaria), Correttiva (a seguito guasto), Ispezione (controllo periodico)</li>
+  <li><strong>Descrizione</strong> &mdash; Es. "Tagliando ordinario", "Cambio pneumatici"</li>
+  <li><strong>Intervallo</strong> &mdash; Ogni quanti km e/o giorni (es. "30.000 km / 365 giorni")</li>
+  <li><strong>Prossima Scadenza</strong> &mdash; La data e i km del prossimo intervento. <strong>In rosso</strong> se scaduto.</li>
+  <li><strong>Ultimo Intervento</strong> &mdash; Data dell'ultimo intervento completato</li>
+  <li><strong>Stato</strong> &mdash; Toggle attivo/disattivato. Disattivando un programma, non genera più alert.</li>
+ </ul>
+
+ <h4>Come creare un programma</h4>
+ <ol class="steps">
+  <li>Cliccate <strong>"Nuovo Programma"</strong> in alto a destra</li>
+  <li>Selezionate il <strong>Veicolo</strong></li>
+  <li>Selezionate il <strong>Tipo</strong> (Programmata, Correttiva, Ispezione)</li>
+  <li>Inserite la <strong>Descrizione</strong> (es. "Tagliando ordinario")</li>
+  <li>Definite l'<strong>Intervallo km</strong> (es. 30000) e/o l'<strong>Intervallo giorni</strong> (es. 365)</li>
+  <li>Opzionale: inserite la <strong>prossima scadenza</strong> e il <strong>prossimo km</strong></li>
+  <li>Cliccate <strong>"Crea"</strong></li>
+ </ol>
+
+ <h3 class="section-subtitle">Tab Interventi</h3>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/16b-manutenzione-interventi.png" alt="Manutenzione Interventi">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Tab Interventi: registro lavori di manutenzione con stato, meccanico e costo
+  </div>
+ </div>
+
+ <p>Gli interventi sono i lavori effettivamente eseguiti. Per ogni intervento vedete veicolo, tipo, descrizione, data prevista, stato, meccanico assegnato e costo.</p>
+
+ <h4>Ciclo di vita dell'intervento</h4>
+ <div class="workflow">
+  <span class="workflow-step draft">Programmato</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step progress">In Corso</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step completed">Completato</span>
+ </div>
+
+ <h4>Come completare un intervento</h4>
+ <ol class="steps">
+  <li>Nella riga dell'intervento, cliccate il pulsante <strong>"Completa"</strong></li>
+  <li>Inserite il <strong>Chilometraggio</strong> al momento del servizio</li>
+  <li>Inserite il <strong>Costo</strong> in euro</li>
+  <li>Opzionale: aggiungete <strong>Note</strong> di completamento</li>
+  <li>Cliccate <strong>"Completa Intervento"</strong></li>
+ </ol>
+
+ <div class="info-box warning">
+  <strong>Alert automatici</strong>
+  Il sistema controlla ogni mattina alle 7:30 se ci sono manutenzioni in scadenza (entro 14 giorni) o scadute. Se configurato, invia anche un'email riepilogativa. I programmi scaduti appaiono nella card "Scaduti" in rosso.
+ </div>
+</div>
+
+<!-- ==================== PERSONALE ==================== -->
+<div class="section" id="staff">
+ <h2 class="section-title">Gestione Personale</h2>
+ <p class="section-desc">Questa sezione gestisce tutti gli aspetti relativi al personale: dall'anagrafica dei dipendenti alle presenze, dalle spese ai turni, fino al prospetto mensile per il commercialista. È una sezione completa che vi permette di avere sotto controllo le ore lavorate, i rimborsi, e gli acconti di ogni dipendente.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/10-personale-lista.png" alt="Lista Personale">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista personale con card statistiche (totale, attivi, per ruolo) e tab gestione spese globale
+  </div>
+ </div>
+
+ <p>La pagina lista mostra:</p>
+ <ul>
+  <li><strong>Card statistiche</strong> in alto: totale dipendenti, dipendenti attivi, distribuzione per ruolo, spese in attesa di approvazione</li>
+  <li><strong>Tabella personale</strong>: nome, email, ruolo, stato (attivo/inattivo)</li>
+  <li><strong>Tab Spese</strong>: una vista globale di tutte le spese di tutti i dipendenti, utile per approvare o rifiutare in blocco</li>
+ </ul>
+ <p>Cliccando sulla riga di un dipendente si apre la pagina di dettaglio con <strong>7 tab</strong> &mdash; descritte nelle sezioni seguenti.</p>
+</div>
+
+<!-- PROFILO -->
+<div class="section" id="staff-profilo">
+ <h3 class="section-subtitle">Tab: Profilo Dipendente</h3>
+ <p>La prima tab mostra tutte le informazioni personali e professionali del dipendente.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/10b-staff-profilo.png" alt="Profilo Staff">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Scheda profilo: dati account, profilo dipendente, e statistiche
+  </div>
+ </div>
+
+ <p>Trovate tre sezioni:</p>
+ <ul>
+  <li><strong>Dati Account</strong>: email, ruolo, stato (attivo/inattivo), data creazione. Modificabili cliccando "Modifica" in alto.</li>
+  <li><strong>Profilo Dipendente</strong>: informazioni specifiche per il ruolo:
+   <ul>
+    <li><strong>Patente</strong>: numero, tipo (B, C, D, DE), data di scadenza</li>
+    <li><strong>Data Assunzione</strong></li>
+    <li><strong>Contatto Emergenza</strong>: nome e telefono del contatto di emergenza</li>
+    <li><strong>Note</strong>: annotazioni libere</li>
+   </ul>
+  </li>
+  <li><strong>Statistiche</strong>: tre contatori rapidi &mdash; viaggi assegnati, registrazioni presenze, spese registrate</li>
+ </ul>
+</div>
+
+<!-- PRESENZE -->
+<div class="section" id="staff-presenze">
+ <h3 class="section-subtitle">Tab: Presenze (Registrazione Ore)</h3>
+ <p>Qui si registrano le ore lavorate da ogni dipendente, giorno per giorno. Il sistema calcola automaticamente le ore nette (sottraendo le pause) e fornisce un riepilogo mensile.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/10c-staff-presenze.png" alt="Presenze">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Tabella presenze mensile con ore calcolate e riepilogo in basso
+  </div>
+ </div>
+
+ <p>In alto trovate i <strong>selettori mese/anno</strong> per filtrare il periodo. La tabella mostra per ogni giorno registrato:</p>
+ <ul>
+  <li><strong>Data</strong>: il giorno</li>
+  <li><strong>Ora Inizio</strong>: quando il dipendente ha iniziato</li>
+  <li><strong>Ora Fine</strong>: quando ha terminato</li>
+  <li><strong>Pausa (min)</strong>: minuti di pausa (es. pranzo)</li>
+  <li><strong>Ore Totali</strong>: calcolate automaticamente come (Fine - Inizio - Pausa). Es: 08:00-17:00 con 60 min pausa = 8h 0m</li>
+  <li><strong>Viaggio</strong>: se la presenza è collegata a un viaggio, appare un link diretto</li>
+  <li><strong>Note</strong>: annotazioni libere (es. "Straordinario richiesto dal cliente")</li>
+ </ul>
+ <p>In fondo alla pagina, il <strong>riepilogo mese</strong> mostra il totale ore e i giorni lavorati.</p>
+
+ <h4>Come registrare una presenza</h4>
+ <ol class="steps">
+  <li>Cliccate <strong>"Aggiungi Presenza"</strong> in alto a destra</li>
+  <li>Si apre un modulo. Inserite la <strong>Data</strong> (precompilata con oggi)</li>
+  <li>Inserite <strong>Ora Inizio</strong> (es. 08:00) e <strong>Ora Fine</strong> (es. 17:00)</li>
+  <li>Inserite i <strong>Minuti di Pausa</strong> (es. 60 per un'ora di pranzo)</li>
+  <li>Opzionale: collegate un <strong>Viaggio</strong> se la presenza è relativa a un servizio specifico</li>
+  <li>Opzionale: aggiungete <strong>Note</strong></li>
+  <li>Cliccate <strong>"Registra"</strong></li>
+ </ol>
+
+ <div class="info-box tip">
+  <strong>Modifica e cancellazione</strong>
+  Per ogni riga della tabella, le icone sulla destra permettono di <strong>modificare</strong> (matita) o <strong>eliminare</strong> (cestino) la registrazione. Utile per correggere errori di orario.
+ </div>
+</div>
+
+<!-- SPESE -->
+<div class="section" id="staff-spese">
+ <h3 class="section-subtitle">Tab: Spese e Rimborsi</h3>
+ <p>Qui si gestiscono le note spese dei dipendenti. Ogni spesa segue un workflow di approvazione: il dipendente registra la spesa, l'operatore/admin la approva o rifiuta, e infine l'admin registra il rimborso.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/10d-staff-spese.png" alt="Spese Staff">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista spese con filtri stato/categoria e menu azioni (approva, rifiuta, rimborsa)
+  </div>
+ </div>
+
+ <h4>Workflow Approvazione</h4>
+ <div class="workflow">
+  <span class="workflow-step progress">In Attesa</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step sent">Approvata</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step completed">Rimborsata</span>
+ </div>
+ <p>Oppure:</p>
+ <div class="workflow">
+  <span class="workflow-step progress">In Attesa</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step rejected">Rifiutata</span>
+  <span style="font-size:13px;color:var(--text-muted)">&larr; con motivazione obbligatoria</span>
+ </div>
+
+ <h4>6 categorie di spesa</h4>
+ <table>
+  <thead><tr><th>Categoria</th><th>Esempi</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Carburante</strong></td><td>Pieno gasolio, rifornimento durante viaggio</td></tr>
+   <tr><td><strong>Pedaggio</strong></td><td>Autostrada, traforo</td></tr>
+   <tr><td><strong>Parcheggio</strong></td><td>Parcheggio aeroporto, hotel</td></tr>
+   <tr><td><strong>Pasto</strong></td><td>Pranzo durante servizio fuori sede</td></tr>
+   <tr><td><strong>Alloggio</strong></td><td>Hotel per pernottamento durante tour</td></tr>
+   <tr><td><strong>Altro</strong></td><td>Qualsiasi spesa non rientrante nelle altre categorie</td></tr>
+  </tbody>
+ </table>
+
+ <h4>Come approvare o rifiutare una spesa</h4>
+ <p>Sulla riga della spesa "In Attesa", cliccate il menu a tre puntini (...) e selezionate:</p>
+ <ul>
+  <li><strong>Approva</strong> &mdash; La spesa passa allo stato "Approvata" (sarà rimborsabile)</li>
+  <li><strong>Rifiuta</strong> &mdash; Si apre un modulo dove <strong>dovete inserire la motivazione</strong> del rifiuto (obbligatoria). Il dipendente vedrà il motivo del rifiuto.</li>
+  <li><strong>Rimborsa</strong> &mdash; Disponibile solo per spese già approvate. Marca la spesa come effettivamente rimborsata.</li>
+ </ul>
+</div>
+
+<!-- VIAGGI ASSEGNATI -->
+<div class="section" id="staff-viaggi">
+ <h3 class="section-subtitle">Tab: Viaggi Assegnati</h3>
+ <p>Questa tab mostra tutti i viaggi assegnati al dipendente. Utile per avere una visione rapida del carico di lavoro e dello storico servizi di ogni autista.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/10e-staff-viaggi.png" alt="Viaggi Assegnati">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista viaggi assegnati al dipendente con stato, date e percorso
+  </div>
+ </div>
+
+ <p>Per ogni viaggio vedete:</p>
+ <ul>
+  <li><strong>Data</strong>: quando è programmato o è stato completato il viaggio</li>
+  <li><strong>Percorso</strong>: origine e destinazione del servizio</li>
+  <li><strong>Cliente</strong>: il cliente associato al viaggio</li>
+  <li><strong>Veicolo</strong>: quale mezzo è stato utilizzato</li>
+  <li><strong>Stato</strong>: badge colorato (Programmato, In Corso, Completato, Annullato)</li>
+ </ul>
+ <p>Cliccando su un viaggio si apre direttamente la <strong>pagina dettaglio del viaggio</strong> con tutte le informazioni, i waypoint e i collegamenti al preventivo e alla fattura.</p>
+
+ <div class="info-box tip">
+  <strong>Pianificazione risorse</strong>
+  Consultate questa tab prima di assegnare nuovi viaggi per verificare il carico di lavoro dell'autista nei giorni successivi, evitando sovrapposizioni.
+ </div>
+</div>
+
+<!-- TURNI -->
+<div class="section" id="staff-turni">
+ <h3 class="section-subtitle">Tab: Turni Settimanali</h3>
+ <p>La griglia turni vi permette di pianificare visivamente la settimana lavorativa di ogni dipendente. Ogni giorno può avere un tipo di turno assegnato, visualizzato con un badge colorato.</p>
+
+ <div class="screenshot-wrap">
+  <div class="callout-container">
+   <img src="screenshots/10f-staff-turni.png" alt="Turni">
+   <span class="callout" style="top:18%; left:26%">1</span>
+   <span class="callout" style="top:28%; left:65%">2</span>
+   <span class="callout" style="top:42%; left:65%">3</span>
+   <span class="callout" style="top:18%; left:90%">4</span>
+  </div>
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Griglia settimanale turni Lunedì-Domenica con legenda colori
+  </div>
+ </div>
+
+ <ol class="callout-list">
+  <li><span class="num">1</span><span><strong>Navigazione settimana</strong> &mdash; Le frecce &lt; e &gt; cambiano settimana. La settimana corrente è mostrata al centro (es. "2 feb &mdash; 8 feb 2026"). Il giorno di oggi è evidenziato con un bordo blu.</span></li>
+  <li><span class="num">2</span><span><strong>Griglia 7 giorni</strong> &mdash; Sette colonne da Lunedì a Domenica. Ogni cella mostra il giorno del mese e, se assegnato, il badge del turno con tipo e orario. Per aggiungere un turno, basta <strong>cliccare sulla cella del giorno</strong>.</span></li>
+  <li><span class="num">3</span><span><strong>Legenda</strong> &mdash; Mostra i 6 tipi di turno con il colore corrispondente. Serve come riferimento rapido per leggere la griglia.</span></li>
+  <li><span class="num">4</span><span><strong>"Aggiungi Turno"</strong> &mdash; Bottone rapido per creare un turno selezionando data e tipo dal modulo.</span></li>
+ </ol>
+
+ <h4>6 tipi di turno</h4>
+ <table>
+  <thead><tr><th>Tipo</th><th>Colore</th><th>Quando si usa</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Lavoro</strong></td><td style="background:#dcfce7;width:60px;border-radius:4px;text-align:center;font-size:12px">Verde</td><td>Giornata lavorativa regolare. Si possono specificare orario inizio/fine e collegare un viaggio.</td></tr>
+   <tr><td><strong>Riposo</strong></td><td style="background:#f1f5f9;width:60px;border-radius:4px;text-align:center;font-size:12px">Grigio</td><td>Giorno di riposo settimanale obbligatorio.</td></tr>
+   <tr><td><strong>Ferie</strong></td><td style="background:#dbeafe;width:60px;border-radius:4px;text-align:center;font-size:12px">Blu</td><td>Giorno di ferie dal monte ferie annuale.</td></tr>
+   <tr><td><strong>Malattia</strong></td><td style="background:#fef2f2;width:60px;border-radius:4px;text-align:center;font-size:12px">Rosso</td><td>Assenza per malattia (con certificato medico).</td></tr>
+   <tr><td><strong>Permesso</strong></td><td style="background:#fef3c7;width:60px;border-radius:4px;text-align:center;font-size:12px">Arancio</td><td>Permesso giustificato (visita medica, motivi personali, ecc.)</td></tr>
+   <tr><td><strong>Disponibile</strong></td><td style="background:#ecfeff;width:60px;border-radius:4px;text-align:center;font-size:12px">Azzurro</td><td>Il dipendente è reperibile e disponibile su chiamata.</td></tr>
+  </tbody>
+ </table>
+
+ <h4>Come assegnare un turno</h4>
+ <ol class="steps">
+  <li><strong>Cliccate sulla cella del giorno</strong> nella griglia (o sul pulsante "Aggiungi Turno")</li>
+  <li>Si apre il modulo. Selezionate il <strong>Tipo di turno</strong> dal menu a tendina</li>
+  <li>Opzionale: inserite <strong>Orario inizio e fine</strong> (es. 06:00 - 14:00)</li>
+  <li>Opzionale: collegate un <strong>Viaggio</strong> se il turno è per un servizio specifico</li>
+  <li>Opzionale: aggiungete <strong>Note</strong> (es. "Turno straordinario concordato")</li>
+  <li>Cliccate <strong>"Crea Turno"</strong></li>
+ </ol>
+
+ <div class="info-box note">
+  <strong>Un turno per giorno</strong>
+  Ogni dipendente può avere <strong>un solo turno per giorno</strong>. Se assegnate un nuovo turno su un giorno che ne ha già uno, il sistema sostituisce automaticamente il vecchio con il nuovo. Per eliminare un turno, cliccate l'icona cestino rossa sul badge del turno nella griglia.
+ </div>
+</div>
+
+<!-- ACCONTI -->
+<div class="section" id="staff-acconti">
+ <h3 class="section-subtitle">Tab: Acconti Stipendio</h3>
+ <p>Gli acconti sono anticipi sullo stipendio erogati durante il mese. Ogni acconto ha un <strong>mese e anno di competenza</strong>: questo è il mese in cui l'acconto verrà detratto dalla busta paga. Ad esempio, un acconto dato il 15 gennaio con competenza "Gennaio 2026" verrà sottratto dal prospetto di gennaio.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/10g-staff-acconti.png" alt="Acconti">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Lista acconti con importo, motivazione, mese competenza e totale
+  </div>
+ </div>
+
+ <h4>Come registrare un acconto</h4>
+ <ol class="steps">
+  <li>Cliccate <strong>"Nuovo Acconto"</strong></li>
+  <li>Inserite la <strong>Data</strong> dell'erogazione</li>
+  <li>Inserite l'<strong>Importo</strong> in euro (es. 200.00)</li>
+  <li>Opzionale: inserite una <strong>Motivazione</strong> (es. "Anticipo per trasferta", "Richiesta dipendente")</li>
+  <li>Selezionate il <strong>Mese</strong> e <strong>Anno di competenza</strong> &mdash; questo determina in quale prospetto mensile l'acconto apparirà come detrazione</li>
+  <li>Cliccate <strong>"Registra Acconto"</strong></li>
+ </ol>
+
+ <p>La card in fondo alla pagina mostra il <strong>Totale acconti del mese</strong> selezionato, dandovi subito la visibilità di quanto è stato anticipato.</p>
+</div>
+
+<!-- BANCA ORE -->
+<div class="section" id="staff-bancaore">
+ <h3 class="section-subtitle">Tab: Banca Ore</h3>
+ <p>La Banca Ore traccia il saldo mensile tra ore attese e ore effettivamente lavorate. Permette di gestire straordinari accumulati, ore consumate (permessi, recuperi), e il saldo progressivo per ogni dipendente.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/10i-staff-bancaore.png" alt="Banca Ore">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Tabella banca ore annuale con ore attese, lavorate, straordinario e saldo progressivo
+  </div>
+ </div>
+
+ <p>In alto trovate il <strong>selettore anno</strong> (es. 2026). La tabella mostra per ogni mese:</p>
+ <table>
+  <thead><tr><th>Colonna</th><th>Significato</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Mese</strong></td><td>Il mese di riferimento</td></tr>
+   <tr><td><strong>Ore Attese</strong></td><td>Ore lavorative previste dal contratto per quel mese (es. 160h)</td></tr>
+   <tr><td><strong>Ore Lavorate</strong></td><td>Ore effettivamente registrate dalla tab Presenze</td></tr>
+   <tr><td><strong>Straordinario</strong></td><td>Differenza tra ore lavorate e ore attese (positivo = ha lavorato di più)</td></tr>
+   <tr><td><strong>Maturato</strong></td><td>Ore maturate/accumulate nella banca</td></tr>
+   <tr><td><strong>Consumato</strong></td><td>Ore prelevate dalla banca (permessi, recuperi) &mdash; modificabile manualmente</td></tr>
+   <tr><td><strong>Saldo</strong></td><td>Saldo progressivo cumulativo &mdash; <strong>verde</strong> se positivo (il dipendente ha credito), <strong>rosso</strong> se negativo</td></tr>
+   <tr><td><strong>Note</strong></td><td>Annotazioni libere per quel mese</td></tr>
+  </tbody>
+ </table>
+
+ <h4>Come generare la banca ore</h4>
+ <ol class="steps">
+  <li>Cliccate <strong>"Genera/Ricalcola Anno"</strong> &mdash; il sistema calcola automaticamente i dati per tutti i mesi dell'anno selezionato, basandosi sulle presenze e i turni registrati</li>
+  <li>Per ogni riga potete <strong>modificare</strong> il campo "Consumato" e le "Note" cliccando sull'icona modifica</li>
+  <li>Il <strong>Saldo</strong> si aggiorna automaticamente: Saldo = Maturato &minus; Consumato (cumulativo mese per mese)</li>
+ </ol>
+
+ <div class="info-box note">
+  <strong>Ricalcolo</strong>
+  Se aggiungete o modificate presenze passate, potete ricalcolare la banca ore cliccando di nuovo "Genera/Ricalcola Anno". I dati manuali (Consumato, Note) vengono preservati.
+ </div>
+</div>
+
+<!-- PROSPETTO -->
+<div class="section" id="staff-prospetto">
+ <h3 class="section-subtitle">Tab: Prospetto Busta Paga</h3>
+ <p>Il prospetto è un <strong>riepilogo mensile automatico</strong> che aggrega tutti i dati del dipendente per il mese selezionato. È pensato per essere stampato o condiviso con il commercialista a fine mese. Non richiede nessun inserimento manuale &mdash; raccoglie automaticamente i dati dalle altre tab.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/10h-staff-prospetto.png" alt="Prospetto">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Prospetto mensile con 5 card riepilogo: presenze, turni, rimborsi, acconti, totale
+  </div>
+ </div>
+
+ <p>Il prospetto mostra <strong>5 card informative</strong>:</p>
+
+ <table>
+  <thead><tr><th>Card</th><th>Dati mostrati</th><th>Da dove vengono</th></tr></thead>
+  <tbody>
+   <tr>
+    <td><strong>Presenze</strong></td>
+    <td>Giorni lavorati e Ore totali del mese</td>
+    <td>Calcolato automaticamente dalla tab Presenze</td>
+   </tr>
+   <tr>
+    <td><strong>Turni</strong></td>
+    <td>Giorni per tipo (es. 20 gg lavoro, 4 gg riposo, 2 gg ferie, 1 gg malattia...)</td>
+    <td>Calcolato automaticamente dalla tab Turni</td>
+   </tr>
+   <tr>
+    <td><strong>Rimborsi Spese</strong></td>
+    <td>Totale rimborsi + dettaglio per categoria (carburante, pedaggi, pasti, ecc.)</td>
+    <td>Somma delle spese con stato "Approvata" o "Rimborsata" del mese</td>
+   </tr>
+   <tr>
+    <td><strong>Acconti</strong></td>
+    <td>Totale acconti erogati e numero di acconti</td>
+    <td>Dalla tab Acconti con mese di competenza corrispondente</td>
+   </tr>
+   <tr>
+    <td><strong>Riepilogo Finale</strong></td>
+    <td>
+     Ore lavorate<br>
+     <span style="color:var(--success)">+ Rimborsi spese</span><br>
+     <span style="color:var(--danger)">&minus; Acconti da detrarre</span><br>
+     <strong>= Netto rimborsi</strong>
+    </td>
+    <td>Aggregazione automatica di tutti i dati sopra</td>
+   </tr>
+  </tbody>
+ </table>
+
+ <div class="info-box tip">
+  <strong>Per il commercialista</strong>
+  A fine mese, aprite questa tab per ogni dipendente, selezionate il mese/anno, e avrete il quadro completo: quante ore ha lavorato, quanti rimborsi gli spettano, e quanto gli è stato anticipato. Questi dati sono tutto ciò che serve al commercialista per elaborare la busta paga.
+ </div>
+</div>
+
+<!-- ==================== IMPOSTAZIONI ==================== -->
+<div class="section" id="impostazioni">
+ <h2 class="section-title">Impostazioni</h2>
+ <p class="section-desc">La sezione impostazioni è accessibile solo agli Amministratori e permette di configurare i parametri fondamentali del sistema. È divisa in 6 tab.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/11-impostazioni.png" alt="Impostazioni">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Pannello impostazioni con 6 tab: Fatturazione, Dati Azienda, Email SMTP, Integrazioni, Indennità Trasferta, Gestione Ruoli
+  </div>
+ </div>
+
+ <table>
+  <thead><tr><th>Tab</th><th>Cosa configura</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Dati Azienda</strong></td><td>Nome azienda, Partita IVA, Indirizzo, Telefono, Email. Questi dati vengono usati nelle fatture e nei documenti.</td></tr>
+   <tr><td><strong>Fatturazione</strong></td><td>Prefisso e numerazione fatture, giorni scadenza predefiniti, aliquota IVA predefinita, note standard da inserire in fattura.</td></tr>
+   <tr><td><strong>Email SMTP</strong></td><td>Configurazione server email per invio notifiche automatiche (vedi sezione dedicata sotto).</td></tr>
+   <tr><td><strong>Integrazioni</strong></td><td>Chiave API di Google Maps per autocompletamento indirizzi e calcolo distanze nei preventivi.</td></tr>
+   <tr><td><strong>Indennità Trasferta</strong></td><td>Regole per il calcolo automatico delle indennità di trasferta (vedi sezione dedicata sotto).</td></tr>
+   <tr><td><strong>Gestione Ruoli</strong></td><td>Creazione e configurazione ruoli custom, assegnazione sezioni per ruolo (vedi sezione dedicata sotto).</td></tr>
+  </tbody>
+ </table>
+
+ <div class="info-box warning">
+  <strong>Salvare le modifiche</strong>
+  Dopo aver modificato i campi, cliccate il pulsante <strong>"Salva Modifiche"</strong> in alto a destra. Le modifiche non vengono salvate automaticamente.
+ </div>
+</div>
+
+<!-- ==================== EMAIL SMTP ==================== -->
+<div class="section" id="email-smtp">
+ <h2 class="section-title">Email SMTP</h2>
+ <p class="section-desc">La configurazione Email SMTP permette al sistema di inviare notifiche automatiche via email. Se non configurata, le notifiche saranno visibili solo nel pannello (campanella), ma non arriveranno via email.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/11b-impostazioni-email.png" alt="Email SMTP">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Tab Email SMTP con configurazione server, credenziali e pulsante test
+  </div>
+ </div>
+
+ <h3 class="section-subtitle">Campi da configurare</h3>
+ <table>
+  <thead><tr><th>Campo</th><th>Descrizione</th><th>Esempio</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Mittente Email</strong></td><td>L'indirizzo da cui verranno inviate le email</td><td>noreply@finiviaggi.it</td></tr>
+   <tr><td><strong>Server SMTP</strong></td><td>Hostname del server di posta</td><td>smtp.gmail.com</td></tr>
+   <tr><td><strong>Utente SMTP</strong></td><td>Username per l'autenticazione</td><td>noreply@finiviaggi.it</td></tr>
+   <tr><td><strong>Password SMTP</strong></td><td>Password o App Password del server</td><td>••••••••</td></tr>
+   <tr><td><strong>Porta SMTP</strong></td><td>Porta del server (587 per TLS, 465 per SSL)</td><td>587</td></tr>
+   <tr><td><strong>Usa SSL/TLS</strong></td><td>Abilita la connessione sicura</td><td>true</td></tr>
+  </tbody>
+ </table>
+
+ <h4>Come testare la configurazione</h4>
+ <ol class="steps">
+  <li>Compilate tutti i campi SMTP e cliccate <strong>"Salva Modifiche"</strong></li>
+  <li>Cliccate <strong>"Invia Email di Test"</strong> &mdash; il sistema invierà un'email di prova al vostro indirizzo</li>
+  <li>Se il test va a buon fine, vedrete un messaggio verde di conferma. Se fallisce, controllate le credenziali e le impostazioni del server.</li>
+ </ol>
+
+ <div class="info-box tip">
+  <strong>Gmail</strong>
+  Se usate Gmail, dovete creare una "Password per le app" dalle impostazioni di sicurezza del vostro account Google. La password normale non funziona con l'autenticazione a due fattori attiva.
+ </div>
+</div>
+
+<!-- ==================== INDENNITA TRASFERTA ==================== -->
+<div class="section" id="indennita-trasferta">
+ <h2 class="section-title">Indennità di Trasferta</h2>
+ <p class="section-desc">Il sistema calcola automaticamente le indennità di trasferta per i dipendenti che completano un viaggio. Dalla tab "Indennità Trasferta" nelle Impostazioni configurate le regole, e il sistema le applica in automatico.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/11c-impostazioni-trasferta.png" alt="Indennità Trasferta">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Configurazione regole indennità di trasferta con tabella e box informativo
+  </div>
+ </div>
+
+ <h3 class="section-subtitle">Due tipi di regola</h3>
+ <table>
+  <thead><tr><th>Tipo</th><th>Come funziona</th><th>Esempio</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Importo Fisso</strong></td><td>Lo stesso importo giornaliero per ogni viaggio completato, indipendentemente dalla distanza</td><td>50&euro;/giorno per ogni viaggio</td></tr>
+   <tr><td><strong>Fascia Distanza</strong></td><td>L'importo varia in base alla distanza del viaggio (km min/max)</td><td>30&euro; per 0-100km, 50&euro; per 100-300km, 80&euro; oltre 300km</td></tr>
+  </tbody>
+ </table>
+
+ <h4>Come creare una regola</h4>
+ <ol class="steps">
+  <li>Cliccate <strong>"Nuova Regola"</strong></li>
+  <li>Inserite il <strong>Nome</strong> (es. "Trasferta giornaliera")</li>
+  <li>Selezionate il <strong>Tipo</strong>: Importo Fisso o Fascia Distanza</li>
+  <li>Se Fascia Distanza: inserite <strong>Distanza Min</strong> e <strong>Max</strong> in km</li>
+  <li>Inserite l'<strong>Importo Giornaliero</strong> in euro</li>
+  <li>Attivate la regola con il toggle <strong>"Regola attiva"</strong></li>
+  <li>Cliccate <strong>"Crea Regola"</strong></li>
+ </ol>
+
+ <h3 class="section-subtitle">Ciclo di vita dell'indennità</h3>
+ <div class="workflow">
+  <span class="workflow-step progress">In Attesa</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step sent">Approvata</span>
+  <span class="workflow-arrow">&rarr;</span>
+  <span class="workflow-step completed">Rimborsata</span>
+ </div>
+
+ <p>Quando un autista completa un viaggio, il job serale (ore 23:00) genera automaticamente un'indennità con stato <strong>"In Attesa"</strong>. L'amministratore deve poi <strong>approvarla</strong> e infine <strong>rimborsarla</strong>. Le indennità approvate/rimborsate appaiono nel <strong>Prospetto Busta Paga</strong> del dipendente.</p>
+
+ <div class="info-box note">
+  <strong>Più regole attive</strong>
+  Se avete più regole attive di tipo "Fascia Distanza", il sistema applica la regola che corrisponde alla distanza del viaggio. Per le regole "Importo Fisso", viene applicata la prima regola attiva trovata.
+ </div>
+</div>
+
+<!-- ==================== GESTIONE RUOLI ==================== -->
+<div class="section" id="gestione-ruoli">
+ <h2 class="section-title">Gestione Ruoli</h2>
+ <p class="section-desc">Il sistema supporta ruoli personalizzati oltre ai 4 ruoli di sistema (Amministratore, Operatore, Autista, Meccanico). Dalla tab "Gestione Ruoli" nelle Impostazioni potete creare nuovi ruoli e configurare quali sezioni del pannello sono accessibili per ciascuno.</p>
+
+ <div class="screenshot-wrap">
+  <img src="screenshots/11d-impostazioni-ruoli.png" alt="Gestione Ruoli">
+  <div class="screenshot-caption">
+   <span class="cap-icon">i</span>
+   Pannello Gestione Ruoli: card per ogni ruolo con multi-select sezioni accessibili
+  </div>
+ </div>
+
+ <h3 class="section-subtitle">Come funziona</h3>
+ <p>Ogni ruolo è rappresentato da una <strong>card</strong> che mostra il nome, l'etichetta, il tipo (sistema o personalizzato), il numero di utenti assegnati, e un <strong>selettore multi-scelta</strong> per le sezioni accessibili.</p>
+
+ <table>
+  <thead><tr><th>Elemento</th><th>Descrizione</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Amministratore</strong></td><td>Accesso completo e immodificabile. L'admin vede sempre tutte le sezioni e non può essere limitato né eliminato.</td></tr>
+   <tr><td><strong>Ruoli di sistema</strong></td><td>Operatore, Autista, Meccanico. Le loro sezioni sono configurabili ma il ruolo non può essere eliminato.</td></tr>
+   <tr><td><strong>Ruoli custom</strong></td><td>Ruoli creati dall'admin (es. "Lavaggio", "Coordinatore"). Possono essere modificati ed eliminati.</td></tr>
+  </tbody>
+ </table>
+
+ <h4>Come creare un nuovo ruolo</h4>
+ <ol class="steps">
+  <li>Cliccate il pulsante <strong>"+ Nuovo Ruolo"</strong> in alto a destra</li>
+  <li>Inserite il <strong>Nome</strong> del ruolo (lettere maiuscole, numeri e underscore, es. "LAVAGGIO"). Il nome viene convertito automaticamente in maiuscolo.</li>
+  <li>Inserite l'<strong>Etichetta</strong> descrittiva (es. "Lavaggio Auto"). Questa è la label che vedranno gli utenti.</li>
+  <li>Cliccate <strong>"Crea Ruolo"</strong>. Il nuovo ruolo appare come card con sezione "Dashboard" abilitata di default.</li>
+  <li>Selezionate le <strong>sezioni</strong> che il ruolo deve poter vedere usando il multi-select dropdown sulla card.</li>
+  <li>Cliccate <strong>"Salva Modifiche"</strong> in fondo alla pagina.</li>
+ </ol>
+
+ <h4>Come eliminare un ruolo custom</h4>
+ <ol class="steps">
+  <li>Cliccate l'icona <strong>cestino</strong> sulla card del ruolo che volete eliminare (disponibile solo per ruoli custom)</li>
+  <li>Si apre un dialog che vi chiede di selezionare un <strong>ruolo di fallback</strong>: tutti gli utenti attualmente assegnati al ruolo eliminato verranno riassegnati a questo ruolo</li>
+  <li>Selezionate il ruolo di fallback (es. "Autista") e confermate</li>
+  <li>Il ruolo viene eliminato e gli utenti vengono riassegnati automaticamente</li>
+ </ol>
+
+ <h3 class="section-subtitle">Sezioni configurabili</h3>
+ <p>Le sezioni che potete abilitare o disabilitare per ogni ruolo sono:</p>
+ <table>
+  <thead><tr><th>Sezione</th><th>Cosa contiene</th></tr></thead>
+  <tbody>
+   <tr><td>Dashboard</td><td>Pagina principale con statistiche e panoramica</td></tr>
+   <tr><td>Clienti</td><td>Gestione clienti (CRM)</td></tr>
+   <tr><td>Veicoli</td><td>Flotta veicoli e documenti</td></tr>
+   <tr><td>Servizi</td><td>Catalogo servizi</td></tr>
+   <tr><td>Preventivi</td><td>Gestione preventivi</td></tr>
+   <tr><td>Fatture</td><td>Fatturazione</td></tr>
+   <tr><td>Viaggi</td><td>Pianificazione e gestione viaggi</td></tr>
+   <tr><td>Personale</td><td>Gestione dipendenti</td></tr>
+   <tr><td>Officina</td><td>Ticket manutenzione</td></tr>
+   <tr><td>Manutenzione</td><td>Manutenzione programmata</td></tr>
+   <tr><td>Calendario</td><td>Vista calendario viaggi</td></tr>
+   <tr><td>Analytics</td><td>Statistiche e KPI</td></tr>
+   <tr><td>Impostazioni</td><td>Configurazione sistema (sempre riservata all'Admin)</td></tr>
+  </tbody>
+ </table>
+
+ <div class="info-box warning">
+  <strong>Attenzione</strong>
+  Quando disabilitate una sezione per un ruolo, gli utenti con quel ruolo non vedranno la voce nel menu laterale e non potranno accedere alla pagina. Se provano ad andare direttamente all'URL, verranno reindirizzati. Assicuratevi di lasciare almeno la Dashboard abilitata per ogni ruolo.
+ </div>
+</div>
+
+<!-- ==================== PWA ==================== -->
+<div class="section" id="pwa">
+ <h2 class="section-title">App Autisti (PWA)</h2>
+ <p class="section-desc">La PWA (Progressive Web App) è l'applicazione mobile per autisti e meccanici. Si installa direttamente dal browser del telefono, senza bisogno di App Store o Google Play. Funziona come un'app nativa: ha un'icona sulla schermata home, si apre a schermo intero, e ha la navigazione in basso.</p>
+
+ <h4>Come installare la PWA</h4>
+ <ol class="steps">
+  <li>Aprite il <strong>browser del telefono</strong> (Chrome su Android, Safari su iPhone)</li>
+  <li>Navigate all'indirizzo della PWA comunicato dall'amministratore</li>
+  <li>Effettuate il <strong>login</strong> con le vostre credenziali</li>
+  <li>Su Android: toccate i tre puntini in alto e selezionate <strong>"Aggiungi alla schermata Home"</strong>. Su iPhone: toccate l'icona di condivisione (quadrato con freccia) e selezionate <strong>"Aggiungi alla schermata Home"</strong>.</li>
+  <li>L'app apparirà sulla schermata home con l'icona Fini Viaggi</li>
+ </ol>
+</div>
+
+<div class="section" id="pwa-home">
+ <h3 class="section-subtitle">Home</h3>
+ <p>La home page dell'app è stata progettata per dare all'autista tutte le informazioni essenziali a colpo d'occhio, senza doverle cercare.</p>
+
+ <div class="phone-mockup">
+  <div>
+   <div class="phone-frame">
+    <img src="screenshots/12-pwa-login.png" alt="PWA Login">
+   </div>
+   <p class="phone-label">Login</p>
+  </div>
+  <div>
+   <div class="phone-frame">
+    <img src="screenshots/12b-pwa-home.png" alt="PWA Home">
+   </div>
+   <p class="phone-label">Home</p>
+  </div>
+ </div>
+
+ <p>La Home mostra:</p>
+ <ul>
+  <li><strong>Viaggio in corso</strong> (se presente): una card grande e prominente con i dettagli del viaggio attivo. Da qui potete navigare al dettaglio o completarlo.</li>
+  <li><strong>Prossimo viaggio</strong>: la card del prossimo viaggio programmato con partenza, destinazione, cliente, orario e pulsanti "Dettagli" e "Inizia".</li>
+  <li><strong>Azioni rapide</strong>: due pulsanti grandi per le operazioni più frequenti &mdash; <strong>Check Veicolo</strong> e <strong>Segnala Danno</strong>.</li>
+  <li><strong>Barra di navigazione in basso</strong>: 4 sezioni &mdash; Home, Viaggi, Ticket, Check &mdash; sempre visibile per navigare velocemente.</li>
+ </ul>
+</div>
+
+<div class="section" id="pwa-viaggi">
+ <h3 class="section-subtitle">Viaggi</h3>
+ <p>La sezione viaggi mostra tutti i viaggi assegnati all'autista, divisi in tre tab.</p>
+
+ <div class="phone-mockup">
+  <div>
+   <div class="phone-frame">
+    <img src="screenshots/12c-pwa-viaggi.png" alt="PWA Viaggi">
+   </div>
+   <p class="phone-label">Lista Viaggi</p>
+  </div>
+ </div>
+
+ <ul>
+  <li><strong>Programmati</strong>: viaggi futuri non ancora iniziati</li>
+  <li><strong>In Corso</strong>: il viaggio attualmente attivo</li>
+  <li><strong>Completati</strong>: storico viaggi conclusi</li>
+ </ul>
+ <p>Toccando un viaggio si apre il <strong>dettaglio</strong> con tutte le informazioni: cliente, veicolo, percorso, e soprattutto la <strong>lista waypoint</strong>. Per ogni tappa vedete l'indirizzo, l'ora prevista, un pulsante per aprire la <strong>navigazione Google Maps</strong> (vi porta direttamente alla mappa con il percorso), e un pulsante <strong>"Arrivato"</strong> per segnare il completamento della tappa.</p>
+</div>
+
+<div class="section" id="pwa-check">
+ <h3 class="section-subtitle">Check Veicolo</h3>
+ <p>Il check veicolo è una checklist da compilare prima (Check-In) e dopo (Check-Out) ogni viaggio. Serve a documentare lo stato del veicolo e segnalare eventuali problemi.</p>
+
+ <div class="phone-mockup">
+  <div>
+   <div class="phone-frame">
+    <img src="screenshots/12d-pwa-check.png" alt="PWA Check">
+   </div>
+   <p class="phone-label">Checklist Veicolo</p>
+  </div>
+ </div>
+
+ <h4>Come fare un check</h4>
+ <ol class="steps">
+  <li>Selezionate il tipo: <strong>Check-In (Presa in consegna)</strong> prima del viaggio, o <strong>Check-Out (Riconsegna)</strong> dopo</li>
+  <li>Selezionate il <strong>Veicolo</strong> dal menu a tendina</li>
+  <li>Inserite il <strong>Chilometraggio</strong> attuale e il <strong>Livello Carburante</strong> (con slider)</li>
+  <li>Per ogni voce della checklist (livello olio, liquido refrigerante, pneumatici, luci, freni, ecc.):
+   <ul>
+    <li>Toccate il <strong>segno verde</strong> se tutto è OK</li>
+    <li>Toccate la <strong>X rossa</strong> se c'è un problema &mdash; si apre un campo dove descrivere il problema e <strong>scattare una foto</strong></li>
+   </ul>
+  </li>
+  <li>Inviate il check</li>
+ </ol>
+</div>
+
+<div class="section" id="pwa-segnalazione">
+ <h3 class="section-subtitle">Segnala Danno</h3>
+ <p>Se durante un viaggio notate un danno al veicolo, questa funzione vi permette di creare immediatamente un ticket per l'officina, direttamente dal telefono.</p>
+
+ <div class="phone-mockup">
+  <div>
+   <div class="phone-frame">
+    <img src="screenshots/12e-pwa-segnalazione.png" alt="PWA Segnalazione">
+   </div>
+   <p class="phone-label">Segnalazione Danno</p>
+  </div>
+ </div>
+
+ <ol class="steps">
+  <li>Selezionate il <strong>Veicolo</strong> danneggiato</li>
+  <li>Inserite un <strong>Titolo</strong> breve (es. "Graffiato paraurti anteriore")</li>
+  <li>Selezionate la <strong>Priorità</strong>: Bassa (estetico), Media (funzionale ma non urgente), Alta (problema serio), Urgente (veicolo non sicuro)</li>
+  <li>Descrivete il danno nel campo <strong>Descrizione</strong> con il maggior dettaglio possibile</li>
+  <li>Scattate fino a <strong>5 foto</strong> del danno usando i pulsanti "Scatta foto" (apre la fotocamera) o "Carica foto" (dalla galleria). Le foto vengono compresse automaticamente.</li>
+  <li>Toccate <strong>"Invia Segnalazione"</strong>. Il ticket arriva immediatamente nella sezione Officina del pannello web.</li>
+ </ol>
+</div>
+
+<div class="section" id="pwa-ticket">
+ <h3 class="section-subtitle">I Miei Ticket</h3>
+ <p>Qui potete consultare lo storico di tutte le segnalazioni che avete aperto. Per ogni ticket vedete il titolo, il veicolo, lo stato attuale, la data e la priorità. Toccando la freccia potete espandere il ticket per vedere descrizione, foto e note di risoluzione (quando il ticket viene chiuso dall'officina).</p>
+
+ <div class="phone-mockup">
+  <div>
+   <div class="phone-frame">
+    <img src="screenshots/12f-pwa-ticket.png" alt="PWA Ticket">
+   </div>
+   <p class="phone-label">Storico Ticket Personali</p>
+  </div>
+ </div>
+</div>
+
+<!-- ==================== ARCHITETTURA / VISIONE ==================== -->
+<div class="section" id="architettura">
+ <h2 class="section-title">Visione del Progetto</h2>
+ <p class="section-desc">Questa sezione spiega nel dettaglio come e perché ogni parte del sistema è stata progettata, partendo da ciò che il cliente ha chiesto e arrivando a come ogni richiesta si traduce in funzionalità concrete. È pensata per darvi una comprensione completa della logica che sta dietro al gestionale.</p>
+
+ <h3 class="section-subtitle">Cosa serviva al cliente</h3>
+ <p>Fini Viaggi è un'azienda di <strong>noleggio autobus da turismo con conducente (NCC)</strong> che opera a livello nazionale. Prima del gestionale, tutto veniva gestito con fogli Excel, telefonate, e appunti su carta. Le esigenze principali erano:</p>
+ <ol>
+  <li><strong>Gestire i clienti</strong> (privati e aziende) con uno storico di tutti i servizi effettuati, i preventivi e le fatture per ogni cliente</li>
+  <li><strong>Creare preventivi complessi</strong> basati non solo sui km, ma anche su tariffe giornaliere, impegno orario, e costi fissi (pedaggi, ZTL, alloggi, pasti, traghetti) &mdash; e poterli confrontare con preventivi precedenti simili per capire se i prezzi sono coerenti</li>
+  <li><strong>Pianificare i viaggi</strong> assegnando veicolo e autista, con un calendario per evitare sovrapposizioni, e la possibilità per l'autista di vedere il viaggio sul telefono con navigazione verso ogni tappa</li>
+  <li><strong>Gestire la flotta veicoli</strong> con scadenziario documenti (assicurazioni, revisioni, bolli, tachigrafi) e notifiche automatiche quando qualcosa sta per scadere</li>
+  <li><strong>Officina interna</strong> per gestire segnalazioni danni, ricambi, costi manodopera, e avere il costo totale di ogni intervento</li>
+  <li><strong>Gestione completa del personale</strong>: presenze, turni settimanali, spese con approvazione, acconti stipendio, banca ore per straordinari, indennità di trasferta automatiche, e un prospetto mensile con tutti i dati aggregati da dare al commercialista</li>
+  <li><strong>Manutenzione programmata</strong> dei veicoli (tagliandi, controlli periodici) con notifiche proattive</li>
+  <li><strong>Ruoli flessibili</strong>: oltre ai ruoli classici (admin, operatore, autista, meccanico), poter creare ruoli personalizzati per figure aziendali specifiche (addetto al lavaggio, barbiere, coordinatore), ognuno con accesso solo alle sezioni pertinenti</li>
+  <li><strong>Un'app per gli autisti</strong> che funzionasse sul telefono senza dover scaricare nulla dall'App Store, per vedere i viaggi, segnalare danni con foto, e fare il check del veicolo</li>
+ </ol>
+
+ <h3 class="section-subtitle">Come è stato progettato il sistema</h3>
+ <p>Il sistema è stato costruito come un <strong>gestionale verticale integrato</strong>, cioè un software specializzato per il settore NCC dove tutti i moduli sono collegati tra loro. Non è un ERP generico: è pensato specificamente per le esigenze di un'azienda di noleggio con conducente.</p>
+
+ <h4>Architettura a moduli collegati</h4>
+ <p>Ogni modulo del gestionale non vive isolato &mdash; è connesso agli altri. Questo significa che:</p>
+ <ul>
+  <li>Un <strong>cliente</strong> ha i suoi preventivi, viaggi e fatture collegati. Aprite la scheda cliente e vedete tutto il suo storico.</li>
+  <li>Un <strong>preventivo accettato</strong> diventa un viaggio con un click. Il viaggio eredita percorso, servizio e cliente.</li>
+  <li>Una <strong>fattura</strong> si crea dal preventivo accettato con i dati già precompilati.</li>
+  <li>Un <strong>viaggio completato</strong> genera automaticamente l'indennità di trasferta per l'autista e aggiorna il consuntivo per confrontare costi preventivati vs effettivi.</li>
+  <li>Un <strong>danno segnalato</strong> dall'autista via PWA arriva direttamente come ticket in officina, con foto e dettagli.</li>
+  <li>Le <strong>presenze, spese, acconti e trasferte</strong> di un dipendente confluiscono nel prospetto mensile, pronto per il commercialista.</li>
+ </ul>
+
+ <h4>Scelte progettuali chiave</h4>
+ <table>
+  <thead><tr><th>Scelta</th><th>Perché</th></tr></thead>
+  <tbody>
+   <tr>
+    <td><strong>Preventivo a calcolo misto</strong><br>(km + giorno + ora + costi fissi)</td>
+    <td>Nel settore NCC il prezzo non dipende solo dalla distanza. Un transfer aeroporto si quota a km, un tour di 3 giorni si quota a giornata + km, un servizio navetta a ore. I costi fissi (ZTL, pedaggi, alloggio) vanno aggiunti separatamente. Il sistema calcola tutto automaticamente: <code>subtotale = costo_km + costo_giornaliero + costo_orario + costi_fissi</code>.</td>
+   </tr>
+   <tr>
+    <td><strong>Confronto preventivi simili</strong></td>
+    <td>Quando create un preventivo Roma&rarr;Milano, il sistema vi mostra gli ultimi preventivi con percorso simile. Così vedete subito se il prezzo che state facendo è in linea con lo storico, evitando errori di quotazione.</td>
+   </tr>
+   <tr>
+    <td><strong>Consuntivazione</strong><br>(preventivato vs effettivo)</td>
+    <td>Dopo che il viaggio è completato, il sistema confronta cosa era stato preventivato (km stimati, ore, costi fissi) con cosa è effettivamente successo (km reali, ore reali, costi reali). Questo vi permette di capire se state preventivando correttamente o se state perdendo margine.</td>
+   </tr>
+   <tr>
+    <td><strong>Scadenziario documenti con job automatici</strong></td>
+    <td>Le assicurazioni, revisioni e bolli scaduti possono causare fermi veicolo e sanzioni. Il sistema controlla ogni mattina alle 7:00 e vi avvisa 30 giorni prima della scadenza, sia con notifica nel pannello che via email (se SMTP configurato).</td>
+   </tr>
+   <tr>
+    <td><strong>Ticket officina con tracciabilità costi</strong></td>
+    <td>Per ogni intervento avete il dettaglio completo: chi ha segnalato, quando, foto del danno, ricambi usati (con codice, quantità, prezzo, fornitore), ore di manodopera, costi esterni. Questo vi permette di sapere esattamente quanto costa la manutenzione di ogni veicolo.</td>
+   </tr>
+   <tr>
+    <td><strong>Indennità trasferta automatiche</strong></td>
+    <td>Invece di calcolarle a mano ogni mese, il sistema le genera in automatico ogni sera per i viaggi completati, applicando le regole che avete configurato (importo fisso o per fascia di distanza). Voi dovete solo approvarle e rimborsarle.</td>
+   </tr>
+   <tr>
+    <td><strong>Banca ore</strong></td>
+    <td>Per ogni dipendente, il sistema calcola automaticamente le ore attese vs lavorate mese per mese, mostrando gli straordinari accumulati. Potete registrare le ore "consumate" (recuperi, permessi) per avere sempre il saldo aggiornato.</td>
+   </tr>
+   <tr>
+    <td><strong>Prospetto buste paga</strong></td>
+    <td>Non sostituisce la busta paga vera e propria (quella la fa il commercialista), ma raccoglie tutti i dati mensili in un unico posto: ore lavorate, tipi di turno, rimborsi spese approvati, indennità trasferta, acconti erogati. Il commercialista ha tutto quello che gli serve senza doverlo cercare in 5 posti diversi.</td>
+   </tr>
+   <tr>
+    <td><strong>Ruoli dinamici</strong><br>(non fissi nel codice)</td>
+    <td>Invece di avere solo 4 ruoli predefiniti, il sistema permette di crearne di nuovi senza modificare il codice. Ogni azienda ha figure diverse: addetto al lavaggio, coordinatore viaggi, responsabile flotta. Con i ruoli custom, ognuno vede solo le sezioni pertinenti al proprio lavoro.</td>
+   </tr>
+   <tr>
+    <td><strong>PWA invece di app nativa</strong></td>
+    <td>Una Progressive Web App si apre dal browser e si installa con un click, senza passare dall'App Store. Gli aggiornamenti sono immediati (basta ricaricare la pagina). Per gli autisti che devono solo vedere i viaggi e segnalare danni, una PWA è più che sufficiente e molto più semplice da distribuire.</td>
+   </tr>
+  </tbody>
+ </table>
+
+ <h3 class="section-subtitle">Come i moduli lavorano insieme</h3>
+ <p>Il gestionale non è una raccolta di schermate indipendenti. Ogni modulo alimenta gli altri secondo questa logica:</p>
+
+ <div style="background:var(--bg-alt); border-radius:var(--radius); padding:24px; margin:16px 0; border:1px solid var(--border); font-size:14px; line-height:2">
+  <strong>Cliente</strong> &rarr; <strong>Preventivo</strong> (calcolo misto km/giorno/ora + costi fissi) &rarr; <em>accettato</em> &rarr; <strong>Viaggio</strong> (con veicolo + autista)<br>
+  &emsp;&emsp;&darr;<br>
+  <strong>Autista (PWA)</strong>: vede viaggio &rarr; lo avvia &rarr; naviga waypoint &rarr; lo completa (km reali)<br>
+  &emsp;&emsp;&darr;<br>
+  <strong>Fattura</strong> (creata dal preventivo, dati precompilati) &rarr; inviata &rarr; pagata<br>
+  <strong>Consuntivo</strong>: confronta preventivato vs effettivo &rarr; verifica margine<br>
+  <strong>Trasferta</strong>: generata automaticamente per l'autista &rarr; approvata &rarr; rimborsata<br>
+  &emsp;&emsp;&darr;<br>
+  <strong>Fine mese</strong>: <em>Presenze</em> + <em>Turni</em> + <em>Spese</em> + <em>Trasferte</em> + <em>Acconti</em> + <em>Banca ore</em> &rarr; <strong>Prospetto</strong> per commercialista
+ </div>
+
+ <p>In parallelo, i <strong>flussi di manutenzione</strong> lavorano così:</p>
+ <div style="background:var(--bg-alt); border-radius:var(--radius); padding:24px; margin:16px 0; border:1px solid var(--border); font-size:14px; line-height:2">
+  <strong>Scadenziario documenti</strong>: job ore 7:00 &rarr; notifica documenti in scadenza entro 30gg<br>
+  <strong>Manutenzione programmata</strong>: job ore 7:30 &rarr; notifica manutenzioni in scadenza entro 14gg<br>
+  <strong>Danno segnalato (PWA)</strong> &rarr; <strong>Ticket officina</strong> &rarr; assegnato a meccanico &rarr; ricambi + manodopera + costi &rarr; risolto<br>
+  <strong>Preventivi in scadenza</strong>: job ogni lunedì ore 8:00 &rarr; notifica preventivi non risposti
+ </div>
+
+ <h3 class="section-subtitle">Cosa NON fa il sistema</h3>
+ <p>Per evitare malintesi, ecco cosa il gestionale <strong>non</strong> gestisce (e perché):</p>
+ <ul>
+  <li><strong>Buste paga vere e proprie</strong> &mdash; Il calcolo dello stipendio netto con contributi, IRPEF, TFR e altro resta compito del commercialista/consulente del lavoro. Il gestionale fornisce il <em>prospetto dati</em> mensile che il commercialista usa come input.</li>
+  <li><strong>Contabilità generale</strong> &mdash; Il sistema gestisce fatture e pagamenti, ma non è un software contabile (partita doppia, prima nota, bilancio). Per quello servono strumenti dedicati come Fatture in Cloud o il gestionale del commercialista.</li>
+  <li><strong>GPS in tempo reale</strong> &mdash; Le tabelle per il GPS sono predisposte nel database, ma l'integrazione con provider GPS (Traccar, TomTom, ecc.) è prevista per una fase successiva.</li>
+  <li><strong>Export PDF</strong> &mdash; Al momento preventivi e fatture si visualizzano a schermo ma non si esportano in PDF. Questa funzionalità è in programma.</li>
+ </ul>
+</div>
+
+<!-- ==================== FLUSSI OPERATIVI ==================== -->
+<div class="section" id="flussi">
+ <h2 class="section-title">Flussi Operativi Completi</h2>
+ <p class="section-desc">Ecco i flussi di lavoro più comuni spiegati dall'inizio alla fine, per capire come le diverse sezioni del gestionale lavorano insieme.</p>
+
+ <h3 class="section-subtitle">Flusso 1: Dalla richiesta del cliente alla fattura pagata</h3>
+ <p>Questo è il flusso principale del vostro lavoro quotidiano:</p>
+ <ol class="steps">
+  <li><strong>Un cliente vi contatta</strong> (telefono, email, WhatsApp) per richiedere un servizio. Se è un cliente nuovo, lo registrate nella sezione Clienti.</li>
+  <li><strong>Create un Preventivo</strong>: selezionate il cliente, il servizio, inserite il percorso con origine/destinazione, e configurate le tariffe. Salvate in bozza.</li>
+  <li><strong>Inviate il preventivo</strong> al cliente (telefonicamente, via email, o come preferite). Nel sistema, cliccate "Invia" per marcare lo stato.</li>
+  <li><strong>Il cliente accetta</strong>: cliccate "Accetta" sul preventivo. Ora potete procedere con la pianificazione.</li>
+  <li><strong>Create il Viaggio</strong>: scegliete veicolo e autista, inserite le date e le tappe. L'autista vedrà il viaggio sulla sua app.</li>
+  <li><strong>Il giorno del servizio</strong>: l'autista avvia il viaggio dalla PWA, segna l'arrivo ad ogni tappa, e alla fine completa il viaggio inserendo i km totali.</li>
+  <li><strong>Create la Fattura</strong> dal preventivo accettato: i dati vengono precompilati. Verificate e inviate.</li>
+  <li><strong>Il cliente paga</strong>: registrate il pagamento con data e metodo. La fattura diventa "Pagata".</li>
+  <li><strong>Verificate il Consuntivo</strong>: nella pagina del preventivo, confrontate costi preventivati vs effettivi per capire se il servizio è stato profittevole.</li>
+ </ol>
+
+ <h3 class="section-subtitle">Flusso 2: Gestione danno veicolo</h3>
+ <ol class="steps">
+  <li><strong>L'autista nota un danno</strong> durante o dopo un viaggio</li>
+  <li>Apre la <strong>PWA</strong> e usa "Segnala Danno": seleziona il veicolo, descrive il problema, scatta le foto, imposta la priorità</li>
+  <li>Il ticket appare nella <strong>sezione Officina</strong> del pannello web</li>
+  <li>L'operatore <strong>assegna il ticket</strong> a un meccanico, scegliendo quello con meno carico</li>
+  <li>Il meccanico lavora: l'operatore aggiorna lo stato, <strong>registra i ricambi</strong> usati (con codice, quantità, prezzo, fornitore) e le <strong>ore di manodopera</strong></li>
+  <li>Se servono ricambi non disponibili, lo stato passa a <strong>"Attesa Ricambi"</strong></li>
+  <li>Alla fine, il ticket viene <strong>risolto</strong> con le note di risoluzione. Il <strong>riepilogo costi</strong> mostra il totale (ricambi + manodopera + eventuale costo esterno)</li>
+  <li>Il veicolo torna <strong>disponibile</strong></li>
+ </ol>
+
+ <h3 class="section-subtitle">Flusso 3: Ciclo mensile del personale</h3>
+ <ol class="steps">
+  <li><strong>Inizio mese</strong>: pianificate i turni settimanali per ogni dipendente dalla tab Turni</li>
+  <li><strong>Ogni giorno</strong>: registrate le presenze (ora inizio, fine, pausa) nella tab Presenze</li>
+  <li><strong>Durante il mese</strong>: i dipendenti registrano le spese sostenute (carburante, pedaggi, pasti)</li>
+  <li><strong>Approvazione spese</strong>: l'admin/operatore approva o rifiuta le spese in attesa (dalla tab Spese o dalla lista spese globale)</li>
+  <li><strong>Indennità trasferta</strong>: il sistema genera automaticamente le indennità per i viaggi completati. L'admin le approva e rimborsa.</li>
+  <li><strong>Se necessario</strong>: erogate acconti sullo stipendio dalla tab Acconti</li>
+  <li><strong>Banca ore</strong>: generate/ricalcolate la banca ore dalla tab Banca Ore per verificare il saldo straordinari.</li>
+  <li><strong>Fine mese</strong>: aprite la tab Prospetto, selezionate il mese, e avete il riepilogo completo: ore lavorate, turni per tipo, rimborsi spese per categoria, indennità trasferta, acconti erogati, e il netto rimborsi. Stampate o esportate per il commercialista.</li>
+ </ol>
+
+ <h3 class="section-subtitle">Flusso 4: Manutenzione preventiva</h3>
+ <ol class="steps">
+  <li><strong>Configurazione iniziale</strong>: create i programmi di manutenzione per ogni veicolo nella sezione Manutenzione (es. tagliando ogni 30.000 km)</li>
+  <li><strong>Ogni mattina alle 7:30</strong>: il sistema controlla le scadenze e invia notifiche/email per manutenzioni in scadenza entro 14 giorni</li>
+  <li><strong>L'operatore</strong> vede la notifica nella campanella e crea un intervento di manutenzione</li>
+  <li><strong>Il meccanico</strong> esegue il lavoro. L'operatore aggiorna lo stato dell'intervento.</li>
+  <li><strong>Completamento</strong>: l'operatore completa l'intervento inserendo km e costo. La prossima scadenza del programma si aggiorna automaticamente.</li>
+ </ol>
+</div>
+
+<!-- ==================== FAQ ==================== -->
+<div class="section" id="faq">
+ <h2 class="section-title">Domande Frequenti</h2>
+
+ <h4>Posso usare il sistema dal telefono?</h4>
+ <p>Il pannello web è responsivo e funziona anche su tablet, ma l'esperienza migliore è da computer. Per autisti e meccanici esiste la PWA dedicata, pensata appositamente per lo smartphone.</p>
+
+ <h4>Come cambio la mia password?</h4>
+ <p>Solo l'Amministratore può modificare le password. Contattate l'amministratore che aggiornerà la vostra password dalla scheda personale.</p>
+
+ <h4>Posso creare un preventivo senza Google Maps?</h4>
+ <p> Sì. I km e gli indirizzi possono essere inseriti manualmente. Google Maps è un'aggiunta che velocizza il lavoro calcolando la distanza automaticamente, ma non è obbligatorio.</p>
+
+ <h4>Posso modificare una fattura già inviata?</h4>
+ <p>No. Una volta inviata, la fattura non è più modificabile per motivi contabili. Se c'è un errore, potete annullarla e crearne una nuova.</p>
+
+ <h4>L'autista può modificare i dati di un viaggio?</h4>
+ <p>No. L'autista può solo avviare il viaggio, segnare l'arrivo ai waypoint, e completarlo (con i km totali). Le modifiche ai dati del viaggio sono riservate a operatori e amministratori.</p>
+
+ <h4>Chi può vedere le spese di un dipendente?</h4>
+ <p>L'Amministratore vede le spese di tutti. L'Operatore può vedere e approvare/rifiutare. Il dipendente vede solo le proprie.</p>
+
+ <h4>Cosa succede se assegno un turno dove ce n'è già uno?</h4>
+ <p>Il sistema sostituisce automaticamente il vecchio turno con il nuovo. Ogni dipendente può avere massimo un turno per giorno.</p>
+
+ <h4>Il prospetto calcola lo stipendio?</h4>
+ <p>No. Il prospetto fornisce i dati aggregati (ore lavorate, rimborsi spese, acconti) che servono al commercialista per calcolare lo stipendio effettivo. Il gestionale non gestisce la busta paga vera e propria.</p>
+
+ <h4>Come calcolo il costo totale di un ticket officina?</h4>
+ <p>Nel dettaglio del ticket, compilate i campi Ricambi (con quantità e prezzi), Ore manodopera con la tariffa oraria, e gli eventuali Costi esterni. Il sistema somma tutto automaticamente nel Riepilogo Costi.</p>
+
+ <h4>Quanti ruoli custom posso creare?</h4>
+ <p>Non c'è un limite. Potete creare tutti i ruoli che vi servono. Ogni ruolo ha un nome univoco (maiuscolo, es. "LAVAGGIO") e un'etichetta descrittiva. Ricordate di abilitare almeno la Dashboard per ogni ruolo.</p>
+
+ <h4>Cosa succede se elimino un ruolo a cui sono assegnati degli utenti?</h4>
+ <p>Il sistema vi chiede di scegliere un ruolo di fallback. Tutti gli utenti del ruolo eliminato vengono automaticamente riassegnati al ruolo che avete scelto. Nessun utente resta "senza ruolo".</p>
+
+ <h4>I dati sono al sicuro?</h4>
+ <p> Sì. Le password sono criptate (bcrypt), l'autenticazione usa token temporanei (JWT) che scadono ogni 15 minuti, e l'accesso ai dati è regolato dai permessi del ruolo. Ogni utente vede solo ciò che gli compete.</p>
+
+ <h4>Come ricevo le notifiche via email?</h4>
+ <p>Dovete configurare l'SMTP dalla sezione Impostazioni &rarr; Email SMTP. Una volta configurato, il sistema invierà email automatiche per documenti in scadenza (ore 7:00), manutenzioni (ore 7:30), e preventivi in scadenza (lunedì ore 8:00).</p>
+
+ <h4>Come funziona la banca ore?</h4>
+ <p>Andate nel dettaglio di un dipendente &rarr; tab Banca Ore. Selezionate l'anno e cliccate "Genera/Ricalcola Anno". Il sistema calcola automaticamente le ore attese vs lavorate per ogni mese. Potete modificare manualmente le ore "Consumate" per registrare recuperi e permessi.</p>
+
+ <h4>Le indennità di trasferta si calcolano automaticamente?</h4>
+ <p>Sì, se avete creato almeno una regola attiva in Impostazioni &rarr; Indennità Trasferta. Ogni sera alle 23:00, il sistema genera automaticamente le indennità per i viaggi completati. Dovete poi approvarle e rimborsarle manualmente dal Prospetto del dipendente.</p>
+
+ <h4>Posso vedere tutti i viaggi del mese in un colpo d'occhio?</h4>
+ <p>Sì, usate la sezione Calendario. Mostra una vista mensile con tutti i viaggi colorati per stato. Cliccando su un giorno vedete i dettagli di ogni viaggio.</p>
+</div>
+
+<div class="footer">
+ <strong>Fini Viaggi</strong> &mdash; Guida Utente Completa v3.1 &mdash; Febbraio 2026<br>
+ Per supporto contattare l'amministratore del sistema
+</div>
+
+</div>
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.sidebar a');
+window.addEventListener('scroll', () => {
+ let current = '';
+ sections.forEach(s => { if (scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+ navLinks.forEach(l => {
+  l.classList.remove('active');
+  if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+ });
+});
+document.querySelectorAll('.sidebar a').forEach(a => {
+ a.addEventListener('click', e => {
+  e.preventDefault();
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ });
+});
+</script>
+</body>
+</html>
